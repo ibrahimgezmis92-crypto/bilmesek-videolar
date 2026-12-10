@@ -48,6 +48,11 @@ her şey bu depoda tutulur.
   (kelime zamanları; sayıları rakamla yazıp words.json yap: [["kelime",start,end],...]).
 - mp3 → wav: `-ar 44100 -ac 1`. Aylık 40.000 kredi, video başı ~400.
 
+## Stok görüntü kaynakları
+- Sadece ücretsiz ve lisansı temiz kaynaklar: Pexels (ana), Pixabay, Mixkit (yalnız "Free License" olanlar), Coverr; uzay için NASA.
+- Videvo/Videezy (atıf zorunlu) ve üçüncü taraf "ucuz indirme" servisleri (ör. gethinh) KULLANILMAZ — lisans kullanıcıya geçmiyor.
+- Kullanıcı ileride kendi Envato Elements aboneliğini alabilir; alırsa her indirme "Bilmesek De Olur – Video N" projesine lisanslanır.
+
 ## Pexels paketi (EC2 Chrome, pexels.com sekmesinde JS)
 - Arama sayfası: `/tr-tr/search/videos/<q>/?orientation=portrait`, slug regex `/video/[a-z0-9-]+-\d+/`,
   dosya regex `https://videos.pexels.com/video-files/<id>/...mp4`. 540_960/720_1280 seç, HEAD ile
