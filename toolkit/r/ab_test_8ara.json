@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-08",
+ "templates": {
+  "A": "foto",
+  "B": "kinetic",
+  "C": "genz",
+  "D": "anim (izometrik animasyon, yeni)"
+ },
+ "videos": [
+  {
+   "n": 92,
+   "tpl": "A",
+   "konu": "nefes buhar",
+   "ig_tr": "12:30",
+   "yt": "OCvBGjZTWQk",
+   "yt_tr": "12:30"
+  },
+  {
+   "n": 93,
+   "tpl": "C",
+   "konu": "hamsi goc",
+   "ig_tr": "15:00",
+   "yt": "S5wj4GkZy78",
+   "yt_tr": "15:00"
+  },
+  {
+   "n": 91,
+   "tpl": "B",
+   "konu": "GS 4. galibiyet rekoru",
+   "ig_tr": "17:30",
+   "yt": "MxRDP-dwuFU",
+   "yt_tr": "17:30"
+  },
+  {
+   "n": 94,
+   "tpl": "D",
+   "konu": "Erzincan kar tatili",
+   "ig_tr": "20:00",
+   "yt": "s5vx9nWM_fA",
+   "yt_tr": "20:00"
+  }
+ ]
+}

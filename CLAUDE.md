@@ -1,0 +1,87 @@
+# Bilmesek De Olur — proje rehberi (her oturum bunu okur)
+
+Kanal: Instagram @bilmesekdeolur + YouTube "Bilmesek De Olur" (UCmWGNDptghufq1_d7GUMwow).
+Kullanıcı: İbrahim. Türkçe yanıt ver. Çalışma her zaman açık uzak masaüstü sunucusundan yürür; sunucu değişebilir, bu yüzden
+her şey bu depoda tutulur.
+
+## Kurulum (yeni oturumun ilk işi)
+1. Bu depo `/home/claude/bilmesek-videolar` altında. Çalıştır: `bash toolkit/setup.sh`
+   (araçları /home/claude/r, /home/claude/biliyor ve unpack9.py olarak yerleştirir).
+2. **Her video planlandıktan sonra** `bash toolkit/sync.sh "Video N: konu"` çalıştır →
+   konular.txt, used_*.json, ab_test_*.json ve kod depoya işlenir. Böylece cihaz/oturum değişse
+   de hiçbir kayıt kaybolmaz.
+3. Tarayıcı: her zaman açık sunucudaki Chrome (Meta Business Suite + YouTube Studio
+   "Bilmesek De Olur" açık). Saat dilimi **UTC** → Instagram saatini TR−3 gir; YouTube'da
+   saat dilimi menüsünden (GMT+03:00) seç.
+4. Bridge klasörü: o cihazdaki İndirilenler. Kullanıcı yeni cihazda oturumu açıp
+   + menüsünden "Add folder" ile ekler. Pexels paketleri oraya iner → device_stage_files.
+5. Büyük video/medya dosyalarını depoya koyma; yalnızca toolkit ve kayıtlar.
+
+## Kurallar (kullanıcının koyduğu)
+- Domuz, alkol, sigara görseli yok. Futbol/siyaset tarafsız, siyasi konu yok.
+- Gerçek kişi fotoğrafı/yayın klibi indirme. Telifli haber fotoğrafı yok.
+- TikTok yok. ElevenLabs sandbox render yok; render yerelde. generations_count = 1.
+- Bilgileri doğrula. ₺ yerine "TL". Açıklama kısa, en fazla 5 hashtag.
+- Bir görseli asla iki kez kullanma: `r/used_media.json`, `r/used_slugs.json` (Pexels ID).
+- Konu tekrarlama: `r/konular.txt` (100 konu).
+- Şifre girme / hesap açma yok. Pazar günü kullanıcı bilgisayarı kapalı tutmayı sever.
+- Animasyonlarda aynı sahneyi tekrar kullanma; her konuya kendi sahnesi.
+
+## Güncel format: "Sıra Dışı Yerler" serisi (renderer: biliyor/bdo/sira.py)
+- Bölüm 1 Derinkuyu (98), Bölüm 2 Kekova (99), Bölüm 3 Salda (100, 10 Ara 12:30).
+- **Bölüm 4 sözü verildi: Pamukkale Kleopatra (Antik) Havuzu** — yaz kış 36°C, MS 692 depremiyle
+  sütunlar suya devrildi, 2.500 yıllık havuz denir. Kaynaklar: NTV, Milliyet, Habertürk.
+- Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
+  "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
+  `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
+- Örnek spec'ler: `r/specs_sira/spec98|99|100.json` (+ words.json'lar).
+- Overlay türleri: hook, depth, counter(pre/suf), dots, route, mars, curve (ışık eğrisi), sizes (boyut karşılaştırma), cta(t1), next. Spec'te `badge` ("BÖLÜM N"/"GÜNDEM") ve `note` ("Temsili görseller") alanları var.
+- Render: `python3 /home/claude/biliyor/bdo/sira.py spec.json ses.wav out.mp4`
+  sonra sıkıştır:
+  `-c:v libx264 -b:v 850k -maxrate 1000k -bufsize 1800k -preset veryfast -c:a aac -b:a 96k -movflags +faststart`
+  (file_upload sınırı 3.8 MB). Kapak: 1.6. saniyedeki kare (`-ss 1.6 -frames:v 1 -q:v 3`).
+- Kare kontrolü: birkaç kareyi tile=4x2 ile birleştirip bak.
+
+## ElevenLabs
+- Ses: W3uaElFBxHYNIC54Z4ty (Enes), model eleven_v4, prompt "[excited] " ile başlar, generations_count 1.
+- Flow: 9PVTj9jT8fI5slRK1SXu. creative_get_flow_run_status → media[].url (curl ile indir) + `words`
+  (kelime zamanları; sayıları rakamla yazıp words.json yap: [["kelime",start,end],...]).
+- mp3 → wav: `-ar 44100 -ac 1`. Aylık 40.000 kredi, video başı ~400.
+
+## Pexels paketi (EC2 Chrome, pexels.com sekmesinde JS)
+- Arama sayfası: `/tr-tr/search/videos/<q>/?orientation=portrait`, slug regex `/video/[a-z0-9-]+-\d+/`,
+  dosya regex `https://videos.pexels.com/video-files/<id>/...mp4`. 540_960/720_1280 seç, HEAD ile
+  ≤3.6 MB olanı al. **fetch'te `{cache:'no-store', credentials:'omit'}` kullan** (yoksa takılıyor).
+- Paket: 8 bayt big-endian uzunluk + JSON manifest + baytlar → `pexels_packN.mp4` indir
+  (son: pack13). İlerleme `window.PS`, hata `window.PE`.
+- Stage: device_stage_files (Downloads) → `python3 -I /home/claude/unpack9.py pack outdir/raw`.
+- Klipleri thumbnail sheet ile gözden geçir; yüz odaklı/alkol/sigara olanları atla.
+
+## Meta Business Suite (Instagram Reels planlama)
+- Composer: business.facebook.com/latest/reels_composer?asset_id=1386731214534780&business_id=1195548356471176
+- HTMLInputElement.prototype.click patch'i ile file input yakala (id `captured-file-input-<tag>`),
+  "Video Ekle" → file_upload → 9 sn bekle.
+- Açıklama **paste event** ile: `window.__cap(t)` (DataTransfer + ClipboardEvent 'paste'),
+  sonuna boşluk koy, blur. (insertText paragrafları bozar.)
+- Kapak: `__tag='img'`, "Görsel yükle" butonu (role=button) sonra "Görsel yükle" linki (role=link)
+  → file_upload. Buton geç gelebilir, 5 sn bekleyip tekrar dene.
+- "İleri" ×2 → "Planla" seçeneği → saat (618,342) / dakika (641,342) tıkla-yaz (UTC!) → alt
+  "Planla" (1358,657). Doğrula: scheduled_posts sayfasında `[role=row]`.
+
+## YouTube Studio (Shorts planlama)
+- studio.youtube.com/channel/UCmWGNDptghufq1_d7GUMwow/videos/short?d=ud → "hidden file input"
+  → file_upload → 5 sn → `__setTB(0,başlık)`, `__setTB(1,açıklama)` (execCommand insertText),
+  `[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]` tıkla → küçük resim inputuna kapak yükle.
+- JS: #next-button ×3 → #second-container-expand-button → #datepicker-trigger → scrollIntoView.
+- Takvimde günü tıkla (bugün satırı y≈349), saat alanı (595,382) triple_click → "HH:MM" → Enter
+  → Planla (1188,612) → "Anladım" → "Video planlandı" metnini ve shorts linkini doğrula.
+- Sabit yorum: watch?v=ID → #simplebox-placeholder → #contenteditable-root insertText → #submit-button
+  → yorumun ⋮ menüsü → "Sabitle" → onay "Sabitle" → "tarafından sabitlendi" metniyle doğrula.
+
+## Kayıtlar
+- `r/ab_test_7ara|8ara|9ara.json` — yayın kayıtları (A/B: foto=A, kinetic=B, genz=C, anim=D, sıra dışı=E).
+- Son yayınlar: 98 Derinkuyu (YT rLeUWhO4DKY, ~1.035 izlenme ilk 13 saat), 99 Kekova (YT iPcj5EEM7Qc,
+  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30).
+- EC2 YouTube Studio'da planlarken saat dilimi menüsünden (GMT+03:00) seç ya da UTC saat gir; saat kutusuna JS ile focus verip yaz. Pazar günleri haftalık performans raporu sözü verildi.
+- Takipçi planı (kullanıcı onayladı): seri + "Yarın:" kapanışı + sabit saatler + profil kapakları
+  (`r/kapaklar/`). Bio önerisi kullanıcıya verildi; öne çıkanları kullanıcı uygulamadan ekleyecek.

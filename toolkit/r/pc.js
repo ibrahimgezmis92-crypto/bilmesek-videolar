@@ -1,0 +1,8 @@
+window.__pc=async(txt)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const pinned=()=>document.body.innerText.includes('tarafından sabitlendi');document.querySelector('video')?.pause();
+for(let i=0;i<10&&!document.querySelector('#simplebox-placeholder');i++){window.scrollBy(0,700);await W(1200)}await W(2000);
+if(pinned()) return 'already pinned';
+const ph=document.querySelector('#simplebox-placeholder');if(!ph)return 'no box';ph.click();await W(1200);const ed=document.querySelector('#contenteditable-root');ed.focus();document.execCommand('insertText',false,txt);await W(600);document.querySelector('#submit-button button, #submit-button')?.click();await W(4000);
+const mine=[...document.querySelectorAll('ytd-comment-thread-renderer')].find(t=>t.innerText.includes(txt.slice(0,20)));if(!mine)return 'posted? not found';mine.scrollIntoView({block:'center'});await W(800);
+const btn=mine.querySelector('#action-menu button')||mine.querySelector('#action-menu yt-icon-button')||mine.querySelector('#action-menu');btn.click();await W(1800);
+const fs=[...document.querySelectorAll('yt-formatted-string, span, tp-yt-paper-item, ytd-menu-service-item-renderer')].filter(m=>m.innerText&&m.innerText.trim()=='Sabitle'&&m.offsetParent);if(!fs.length)return 'no Sabitle';(fs[0].closest('tp-yt-paper-item, ytd-menu-service-item-renderer, [role=menuitem]')||fs[0]).click();await W(1500);
+const cb=[...document.querySelectorAll('button, yt-button-shape button, #confirm-button')].filter(b=>b.innerText&&b.innerText.trim()=='Sabitle'&&b.offsetParent);cb.pop()?.click();await W(3000);return 'pinned:'+pinned()};
