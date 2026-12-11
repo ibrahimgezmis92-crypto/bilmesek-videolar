@@ -112,3 +112,4 @@ biliyor/bdo/specs_b/:
 99 Kekova dünyanın en eski gemi batığı (Archaeology Mag 2026 top10) - sıra dışı formatı
 100 Salda Gölü NASA Mars Jezero (Bölüm 3) - sıra dışı
 101 James Webb ötegezegen ay adayı STORM 58 Orion (gündem)
+102 Pamukkale Antik (Kleopatra) Havuzu 36C MS692 (Bölüm 4)

@@ -325,6 +325,59 @@ def sizes(im, t, t0, t1, items):
     im.alpha_composite(lay)
 
 
+def thermo(im, t, t0, t1, val=36, label="YAZ KIŞ"):
+    if not (t0 <= t <= t1 + 0.4):
+        return
+    a = ease((t - t0) / 0.3) * (1 - ease((t - t1) / 0.4))
+    u = ease((t - t0 - 0.2) / 1.2)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x, y0, y1 = 170, 560, 1180
+    d.rounded_rectangle((x - 34, y0, x + 34, y1), 34, fill=(255, 255, 255, int(200 * a)))
+    d.ellipse((x - 62, y1 - 40, x + 62, y1 + 84), fill=(255, 255, 255, int(200 * a)))
+    d.ellipse((x - 48, y1 - 26, x + 48, y1 + 70), fill=(255, 90, 60, int(255 * a)))
+    top = y1 - (y1 - y0 - 50) * u * 0.9
+    d.rounded_rectangle((x - 20, top, x + 20, y1 + 10), 20, fill=(255, 90, 60, int(255 * a)))
+    f = F(SERIF, 190)
+    d.text((x + 110, 640), f"{round(val * u)}°C", font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=6, stroke_fill=(0, 0, 0, int(170 * a)))
+    d.text((x + 120, 870), label, font=F(SANS, 64), fill=(*YEL, int(255 * a)), stroke_width=4, stroke_fill=(0, 0, 0, int(170 * a)))
+    im.alpha_composite(lay)
+
+
+def columns(im, t, t0, t1, label="MS 692"):
+    """Three columns topple, then water rises."""
+    if not (t0 <= t <= t1 + 0.4):
+        return
+    a = ease((t - t0) / 0.3) * (1 - ease((t - t1) / 0.4))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    base = 1180
+    d.rounded_rectangle((60, 520, W - 60, base + 60), 36, fill=(10, 16, 40, int(150 * a)))
+    shake = 8 * math.sin(t * 60) * max(0, 1 - abs(t - t0 - 0.9) / 0.4)
+    for i, cx in enumerate((250, 560, 830)):
+        k = ease((t - t0 - 0.8 - 0.15 * i) / 0.6)
+        ang = (80 if i == 0 else -80) * k * math.pi / 180
+        hgt, wd = 380, 66
+        pts = [(-wd / 2, 0), (wd / 2, 0), (wd / 2, -hgt), (-wd / 2, -hgt)]
+        rot = [(cx + shake + px * math.cos(ang) - py * math.sin(ang), base + px * math.sin(ang) + py * math.cos(ang)) for px, py in pts]
+        d.polygon(rot, fill=(235, 228, 210, int(255 * a)))
+        for j in (-0.25, 0, 0.25):
+            px0, py0, px1, py1 = j * wd, -10, j * wd, -hgt + 10
+            d.line((cx + shake + px0 * math.cos(ang) - py0 * math.sin(ang), base + px0 * math.sin(ang) + py0 * math.cos(ang),
+                    cx + shake + px1 * math.cos(ang) - py1 * math.sin(ang), base + px1 * math.sin(ang) + py1 * math.cos(ang)),
+                   fill=(190, 180, 160, int(255 * a)), width=4)
+    kw = ease((t - t0 - 1.9) / 1.0)
+    if kw > 0:
+        wl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(wl).rectangle((60, base + 60 - 300 * kw, W - 60, base + 60), fill=(80, 200, 220, int(110 * a)))
+        lay.alpha_composite(wl)
+        d = ImageDraw.Draw(lay)
+    text_c(d, 560, label, F(SERIF, 120), (255, 255, 255, int(255 * a)), 5, (0, 0, 0, int(170 * a)))
+    k3 = ease((t - t0 - 2.2) / 0.4)
+    text_c(d, 700, "DEPREM → TERMAL SU → HAVUZ", F(SANS, 46), (*YEL, int(255 * a * k3)), 4, (0, 0, 0, int(170 * a * k3)))
+    im.alpha_composite(lay)
+
+
 def nextcard(im, t, t0, title, sub):
     if t < t0:
         return
@@ -423,6 +476,10 @@ def main(spec_path, audio, out):
                 curve(im, t, o["t0"], o["t1"])
             elif k == "sizes":
                 sizes(im, t, o["t0"], o["t1"], [(a, b, tuple(c)) for a, b, c in o["items"]])
+            elif k == "thermo":
+                thermo(im, t, o["t0"], o["t1"], o.get("val", 36), o.get("label", "YAZ KIŞ"))
+            elif k == "columns":
+                columns(im, t, o["t0"], o["t1"], o.get("label", "MS 692"))
             elif k == "next":
                 nextcard(im, t, o["t0"], o["title"], o["sub"])
             elif k == "cta":

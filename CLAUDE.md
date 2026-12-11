@@ -13,7 +13,7 @@ her şey bu depoda tutulur.
 3. Tarayıcı: her zaman açık sunucudaki Chrome (Meta Business Suite + YouTube Studio
    "Bilmesek De Olur" açık). Saat dilimi **UTC** → Instagram saatini TR−3 gir; YouTube'da
    saat dilimi menüsünden (GMT+03:00) seç.
-4. Bridge klasörü: o cihazdaki İndirilenler. Kullanıcı yeni cihazda oturumu açıp
+4. Bridge klasörü: o cihazdaki İndirilenler. DİKKAT: oturum hangi cihazda açıldıysa köprü o cihazdır; stok görüntü indirmek için o cihazın açık olması gerekir. En sağlıklısı oturumu her zaman açık sunucuda açmak. Kullanıcı yeni cihazda oturumu açıp
    + menüsünden "Add folder" ile ekler. Pexels paketleri oraya iner → device_stage_files.
 5. Büyük video/medya dosyalarını depoya koyma; yalnızca toolkit ve kayıtlar.
 
@@ -29,13 +29,14 @@ her şey bu depoda tutulur.
 
 ## Güncel format: "Sıra Dışı Yerler" serisi (renderer: biliyor/bdo/sira.py)
 - Bölüm 1 Derinkuyu (98), Bölüm 2 Kekova (99), Bölüm 3 Salda (100, 10 Ara 12:30).
-- **Bölüm 4 sözü verildi: Pamukkale Kleopatra (Antik) Havuzu** — yaz kış 36°C, MS 692 depremiyle
-  sütunlar suya devrildi, 2.500 yıllık havuz denir. Kaynaklar: NTV, Milliyet, Habertürk.
+- Bölüm 4 Pamukkale Antik Havuzu (102, 11 Ara 12:30, YT pC0X6IF-GR0).
+- **Bölüm 5 sözü verildi: Nemrut Dağı — 2.000 yıldır bulunamayan kral (I. Antiochos) mezarı.** 2.150 m, MÖ 1. yy,
+  tümülüs ~50 m yükseklik/150 m çap, mezar odası hiç bulunamadı (NTV), UNESCO 1987. Pexels'te karlı Nemrut klibi 37126220 Bölüm 4 kapanışında kullanıldı.
 - Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
   `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
 - Örnek spec'ler: `r/specs_sira/spec98|99|100.json` (+ words.json'lar).
-- Overlay türleri: hook, depth, counter(pre/suf), dots, route, mars, curve (ışık eğrisi), sizes (boyut karşılaştırma), cta(t1), next. Spec'te `badge` ("BÖLÜM N"/"GÜNDEM") ve `note` ("Temsili görseller") alanları var.
+- Overlay türleri: thermo (termometre), columns (sütun devrilmesi + su), hook, depth, counter(pre/suf), dots, route, mars, curve (ışık eğrisi), sizes (boyut karşılaştırma), cta(t1), next. Spec'te `badge` ("BÖLÜM N"/"GÜNDEM") ve `note` ("Temsili görseller") alanları var.
 - Render: `python3 /home/claude/biliyor/bdo/sira.py spec.json ses.wav out.mp4`
   sonra sıkıştır:
   `-c:v libx264 -b:v 850k -maxrate 1000k -bufsize 1800k -preset veryfast -c:a aac -b:a 96k -movflags +faststart`
