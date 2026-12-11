@@ -113,3 +113,4 @@ biliyor/bdo/specs_b/:
 100 Salda Gölü NASA Mars Jezero (Bölüm 3) - sıra dışı
 101 James Webb ötegezegen ay adayı STORM 58 Orion (gündem)
 102 Pamukkale Antik (Kleopatra) Havuzu 36C MS692 (Bölüm 4)
+103 Trabzonspor 9 maçlık seri, FB deplasmanı öncesi (futbol)

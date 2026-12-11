@@ -36,7 +36,7 @@ her şey bu depoda tutulur.
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
   `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
 - Örnek spec'ler: `r/specs_sira/spec98|99|100.json` (+ words.json'lar).
-- Overlay türleri: thermo (termometre), columns (sütun devrilmesi + su), hook, depth, counter(pre/suf), dots, route, mars, curve (ışık eğrisi), sizes (boyut karşılaştırma), cta(t1), next. Spec'te `badge` ("BÖLÜM N"/"GÜNDEM") ve `note` ("Temsili görseller") alanları var.
+- Overlay türleri: bars (puan durumu çubukları), thermo (termometre), columns (sütun devrilmesi + su), hook, depth, counter(pre/suf), dots, route, mars, curve (ışık eğrisi), sizes (boyut karşılaştırma), cta(t1), next. Spec'te `badge` ("BÖLÜM N"/"GÜNDEM") ve `note` ("Temsili görseller") alanları var.
 - Render: `python3 /home/claude/biliyor/bdo/sira.py spec.json ses.wav out.mp4`
   sonra sıkıştır:
   `-c:v libx264 -b:v 850k -maxrate 1000k -bufsize 1800k -preset veryfast -c:a aac -b:a 96k -movflags +faststart`

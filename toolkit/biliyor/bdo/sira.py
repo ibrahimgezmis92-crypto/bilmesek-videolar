@@ -378,6 +378,30 @@ def columns(im, t, t0, t1, label="MS 692"):
     im.alpha_composite(lay)
 
 
+def bars(im, t, t0, t1, items, title="PUAN DURUMU"):
+    """Horizontal bars: items [(label, value, highlight)]."""
+    if not (t0 <= t <= t1 + 0.4):
+        return
+    a = ease((t - t0) / 0.3) * (1 - ease((t - t1) / 0.4))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    n = len(items)
+    top = 600
+    d.rounded_rectangle((60, top - 110, W - 60, top + n * 150 + 20), 36, fill=(10, 16, 40, int(180 * a)))
+    text_c(d, top - 90, title, F(SANS, 50), (*YEL, int(255 * a)))
+    vmax = max(v for _, v, _ in items)
+    fl, fv = F(SANS, 50), F(SERIF, 70)
+    for i, (lab, v, hi) in enumerate(items):
+        k = ease((t - t0 - 0.2 - 0.2 * i) / 0.8)
+        y = top + i * 150
+        d.text((100, y), lab, font=fl, fill=(255, 255, 255, int(255 * a)))
+        L = (W - 340) * (v / vmax) * k
+        col = YEL if hi else (255, 255, 255)
+        d.rounded_rectangle((100, y + 66, 100 + max(L, 20), y + 116), 25, fill=(*col, int(230 * a)))
+        d.text((120 + L, y + 50), str(round(v * k)), font=fv, fill=(*col, int(255 * a)), stroke_width=4, stroke_fill=(0, 0, 0, int(180 * a)))
+    im.alpha_composite(lay)
+
+
 def nextcard(im, t, t0, title, sub):
     if t < t0:
         return
@@ -480,6 +504,8 @@ def main(spec_path, audio, out):
                 thermo(im, t, o["t0"], o["t1"], o.get("val", 36), o.get("label", "YAZ KIŞ"))
             elif k == "columns":
                 columns(im, t, o["t0"], o["t1"], o.get("label", "MS 692"))
+            elif k == "bars":
+                bars(im, t, o["t0"], o["t1"], [tuple(x) for x in o["items"]], o.get("title", "PUAN DURUMU"))
             elif k == "next":
                 nextcard(im, t, o["t0"], o["title"], o["sub"])
             elif k == "cta":
