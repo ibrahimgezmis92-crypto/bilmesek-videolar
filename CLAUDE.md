@@ -30,8 +30,8 @@ her şey bu depoda tutulur.
 ## Güncel format: "Sıra Dışı Yerler" serisi (renderer: biliyor/bdo/sira.py)
 - Bölüm 1 Derinkuyu (98), Bölüm 2 Kekova (99), Bölüm 3 Salda (100, 10 Ara 12:30).
 - Bölüm 4 Pamukkale Antik Havuzu (102, 11 Ara 12:30, YT pC0X6IF-GR0).
-- **Bölüm 5 sözü verildi: Nemrut Dağı — 2.000 yıldır bulunamayan kral (I. Antiochos) mezarı.** 2.150 m, MÖ 1. yy,
-  tümülüs ~50 m yükseklik/150 m çap, mezar odası hiç bulunamadı (NTV), UNESCO 1987. Pexels'te karlı Nemrut klibi 37126220 Bölüm 4 kapanışında kullanıldı.
+- Bölüm 5 Nemrut Dağı (104, 12 Ara 12:30, YT 9vFxW1B9lDw; n1-n4 klipleri kullanıldı).
+- **Bölüm 6 sözü verildi: Sümela Manastırı — uçurumdaki 1.600 yıllık yapı** (MS 386 rivayeti, vadiden ~300 m yükseklikte kayaya oyulmuş, Altındere/Maçka, Trabzon).
 - Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
   `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
@@ -87,7 +87,7 @@ her şey bu depoda tutulur.
 ## Kayıtlar
 - `r/ab_test_7ara|8ara|9ara.json` — yayın kayıtları (A/B: foto=A, kinetic=B, genz=C, anim=D, sıra dışı=E).
 - Son yayınlar: 98 Derinkuyu (YT rLeUWhO4DKY, ~1.035 izlenme ilk 13 saat), 99 Kekova (YT iPcj5EEM7Qc,
-  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30).
+  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30), 102 Pamukkale (pC0X6IF-GR0), 103 Trabzonspor (5MYH7nM-qG8), 104 Nemrut (9vFxW1B9lDw).
 - EC2 YouTube Studio'da planlarken saat dilimi menüsünden (GMT+03:00) seç ya da UTC saat gir; saat kutusuna JS ile focus verip yaz. Pazar günleri haftalık performans raporu sözü verildi.
 - Takipçi planı (kullanıcı onayladı): seri + "Yarın:" kapanışı + sabit saatler + profil kapakları
   (`r/kapaklar/`). Bio önerisi kullanıcıya verildi; öne çıkanları kullanıcı uygulamadan ekleyecek.

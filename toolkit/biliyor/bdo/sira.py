@@ -402,6 +402,36 @@ def bars(im, t, t0, t1, items, title="PUAN DURUMU"):
     im.alpha_composite(lay)
 
 
+def mound(im, t, t0, t1, h_label="≈50 m", w_label="≈150 m çap"):
+    """Tumulus cross-section with a hidden '?' chamber."""
+    if not (t0 <= t <= t1 + 0.4):
+        return
+    a = ease((t - t0) / 0.3) * (1 - ease((t - t1) / 0.4))
+    k = ease((t - t0) / 0.9)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((60, 520, W - 60, 1250), 36, fill=(10, 16, 40, int(170 * a)))
+    base, cx = 1150, W // 2
+    hh = 420 * k
+    d.polygon([(130, base), (W - 130, base), (cx + 60, base - hh), (cx - 60, base - hh)], fill=(170, 150, 120, int(235 * a)))
+    for i in range(1, 6):
+        y = base - hh * i / 6
+        d.line((130 + (cx - 190) * i / 6, y, W - 130 - (cx - 190) * i / 6, y), fill=(140, 120, 95, int(200 * a)), width=3)
+    kq = ease((t - t0 - 0.9) / 0.4)
+    if kq > 0:
+        r = 46 + 6 * math.sin(t * 8)
+        d.ellipse((cx - r, base - 120 - r, cx + r, base - 120 + r), fill=(20, 20, 20, int(230 * a * kq)), outline=(*YEL, int(255 * a * kq)), width=5)
+        tw = d.textlength("?", font=F(SERIF, 80))
+        d.text((cx - tw / 2, base - 170), "?", font=F(SERIF, 80), fill=(*YEL, int(255 * a * kq)))
+    kl = ease((t - t0 - 0.6) / 0.4)
+    f = F(SANS, 46)
+    d.line((W - 110, base, W - 110, base - hh), fill=(255, 255, 255, int(220 * a * kl)), width=4)
+    d.text((W - 330, base - hh / 2 - 30), h_label, font=f, fill=(255, 255, 255, int(255 * a * kl)), stroke_width=4, stroke_fill=(0, 0, 0, int(180 * a * kl)))
+    text_c(d, base + 20, w_label, f, (255, 255, 255, int(255 * a * kl)), 4, (0, 0, 0, int(180 * a * kl)))
+    text_c(d, 560, "MEZAR ODASI?", F(SERIF, 90), (*YEL, int(255 * a * kq)), 5, (0, 0, 0, int(180 * a * kq)))
+    im.alpha_composite(lay)
+
+
 def nextcard(im, t, t0, title, sub):
     if t < t0:
         return
@@ -506,6 +536,8 @@ def main(spec_path, audio, out):
                 columns(im, t, o["t0"], o["t1"], o.get("label", "MS 692"))
             elif k == "bars":
                 bars(im, t, o["t0"], o["t1"], [tuple(x) for x in o["items"]], o.get("title", "PUAN DURUMU"))
+            elif k == "mound":
+                mound(im, t, o["t0"], o["t1"])
             elif k == "next":
                 nextcard(im, t, o["t0"], o["title"], o["sub"])
             elif k == "cta":
