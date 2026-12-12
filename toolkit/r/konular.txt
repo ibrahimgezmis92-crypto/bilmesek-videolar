@@ -115,3 +115,4 @@ biliyor/bdo/specs_b/:
 102 Pamukkale Antik (Kleopatra) Havuzu 36C MS692 (Bölüm 4)
 103 Trabzonspor 9 maçlık seri, FB deplasmanı öncesi (futbol)
 104. Nemrut Dağı — bulunamayan I. Antiokhos mezarı (Sıra Dışı Yerler Bölüm 5)
+105. FB–TS derbi önizleme (gündem/futbol)

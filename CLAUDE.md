@@ -87,7 +87,7 @@ her şey bu depoda tutulur.
 ## Kayıtlar
 - `r/ab_test_7ara|8ara|9ara.json` — yayın kayıtları (A/B: foto=A, kinetic=B, genz=C, anim=D, sıra dışı=E).
 - Son yayınlar: 98 Derinkuyu (YT rLeUWhO4DKY, ~1.035 izlenme ilk 13 saat), 99 Kekova (YT iPcj5EEM7Qc,
-  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30), 102 Pamukkale (pC0X6IF-GR0), 103 Trabzonspor (5MYH7nM-qG8), 104 Nemrut (9vFxW1B9lDw).
+  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30), 102 Pamukkale (pC0X6IF-GR0), 103 Trabzonspor (5MYH7nM-qG8), 104 Nemrut (9vFxW1B9lDw), 105 FB–TS derbi (bYxF5YVyrY0, 12 Ara 21:30; Pexels pack17).
 - EC2 YouTube Studio'da planlarken saat dilimi menüsünden (GMT+03:00) seç ya da UTC saat gir; saat kutusuna JS ile focus verip yaz. Pazar günleri haftalık performans raporu sözü verildi.
 - Takipçi planı (kullanıcı onayladı): seri + "Yarın:" kapanışı + sabit saatler + profil kapakları
   (`r/kapaklar/`). Bio önerisi kullanıcıya verildi; öne çıkanları kullanıcı uygulamadan ekleyecek.
