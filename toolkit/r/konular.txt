@@ -116,3 +116,4 @@ biliyor/bdo/specs_b/:
 103 Trabzonspor 9 maçlık seri, FB deplasmanı öncesi (futbol)
 104. Nemrut Dağı — bulunamayan I. Antiokhos mezarı (Sıra Dışı Yerler Bölüm 5)
 105. FB–TS derbi önizleme (gündem/futbol)
+106. Sümela Manastırı (Sıra Dışı Yerler Bölüm 6)

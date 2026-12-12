@@ -37,7 +37,8 @@ her şey bu depoda tutulur.
 - Bölüm 1 Derinkuyu (98), Bölüm 2 Kekova (99), Bölüm 3 Salda (100, 10 Ara 12:30).
 - Bölüm 4 Pamukkale Antik Havuzu (102, 11 Ara 12:30, YT pC0X6IF-GR0).
 - Bölüm 5 Nemrut Dağı (104, 12 Ara 12:30, YT 9vFxW1B9lDw; n1-n4 klipleri kullanıldı).
-- **Bölüm 6 sözü verildi: Sümela Manastırı — uçurumdaki 1.600 yıllık yapı** (MS 386 rivayeti, vadiden ~300 m yükseklikte kayaya oyulmuş, Altındere/Maçka, Trabzon).
+- Bölüm 6 Sümela (106, 13 Ara 12:30, YT LoZ9nraNzGE; Pexels 33550575/64/65/66, 33576484).
+- **Bölüm 7 sözü verildi: İshak Paşa Sarayı — yapımı 99 yıl süren saray** (1685'te başladı, 1784'te tamamlandı; Doğubayazıt, Ağrı).
 - Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
   `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
@@ -59,6 +60,10 @@ her şey bu depoda tutulur.
 - Sadece ücretsiz ve lisansı temiz kaynaklar: Pexels (ana), Pixabay, Mixkit (yalnız "Free License" olanlar), Coverr; uzay için NASA.
 - Videvo/Videezy (atıf zorunlu) ve üçüncü taraf "ucuz indirme" servisleri (ör. gethinh) KULLANILMAZ — lisans kullanıcıya geçmiyor.
 - Kullanıcı ileride kendi Envato Elements aboneliğini alabilir; alırsa her indirme "Bilmesek De Olur – Video N" projesine lisanslanır.
+
+## Drive / Envato
+- Kullanıcı Envato Elements'ten indirdiği klipleri Google Drive 'SocialProject' klasörüne (id 1eLi95o1frOf3zSySZ0AxBu8J22jn6ebj) atar; Drive bağlantısıyla çekilir. Envato'da yeterli klip yoksa Pexels.
+- PC Chrome'da pexels.com'dan ikinci blob indirmesi sessizce engelleniyor: dosya URL'sine (videos.pexels.com/video-files/...) doğrudan navigate et, doğrudan İndirilenler'e iner.
 
 ## Pexels paketi (EC2 Chrome, pexels.com sekmesinde JS)
 - Arama sayfası: `/tr-tr/search/videos/<q>/?orientation=portrait`, slug regex `/video/[a-z0-9-]+-\d+/`,
