@@ -106,7 +106,7 @@ class Foto:
                 ld.rounded_rectangle([(W - tw) / 2 - 50, 20, (W + tw) / 2 + 50, 130], 55, fill=(0, 0, 0, 140), outline=YEL, width=6)
                 ld.text((W / 2, 75), txt, font=f, fill=WHT, anchor="mm"); paste_alpha(im, L, (0, 1440), q)
         else:
-            d.text((W / 2, 1600), "#" + self.spec["id"][:2] + "  ·  " + self.spec.get("tag", ""), font=F(SANS, 32), fill=MUT, anchor="mm")
+            d.text((W / 2, 1600), "#" + self.spec["id"].split("-")[0] + "  ·  " + self.spec.get("tag", ""), font=F(SANS, 32), fill=MUT, anchor="mm")
         return im
     def post(self, img, t, tb, bd, bi):
         if bi and tb < 0.12: img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.35 * (1 - tb / 0.12))

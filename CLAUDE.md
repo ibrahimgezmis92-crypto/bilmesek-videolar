@@ -27,6 +27,12 @@ her şey bu depoda tutulur.
 - Şifre girme / hesap açma yok. Pazar günü kullanıcı bilgisayarı kapalı tutmayı sever.
 - Animasyonlarda aynı sahneyi tekrar kullanma; her konuya kendi sahnesi.
 
+## Futbol videoları (kullanıcı kararı, 12 Ara)
+- Futbol içerikleri ESKİ "foto" konseptiyle yapılır (örnek: IG DgpzwdOhfyG, spec86): `python3 r/foto2.py spec.json ses.wav out.mp4 --media DIR --assets r/assets`.
+  Spec: {"id":"N","tpl":"foto","tag":"FUTBOL","beats":[{"cap":[satır1,SATIR2],"say":..., "hl":1,"img":"x.jpg","big":"9"}]}.
+- Görseller maçın oynandığı stadı/takımları göstermeli (ör. Kadıköy maçı → Şükrü Saracoğlu). Kaynak: Wikimedia Commons (CC BY / CC BY-SA, yazar + lisans açıklamaya yazılır), Pexels/Pixabay. Commons API ile PC Chrome'da paketle indir (commons_packN.bin).
+- Haber sitesi videoları/fotoğrafları ve yayın görüntüleri KULLANILMAZ (telifli; telif ihtarı riski).
+
 ## Güncel format: "Sıra Dışı Yerler" serisi (renderer: biliyor/bdo/sira.py)
 - Bölüm 1 Derinkuyu (98), Bölüm 2 Kekova (99), Bölüm 3 Salda (100, 10 Ara 12:30).
 - Bölüm 4 Pamukkale Antik Havuzu (102, 11 Ara 12:30, YT pC0X6IF-GR0).
@@ -87,7 +93,7 @@ her şey bu depoda tutulur.
 ## Kayıtlar
 - `r/ab_test_7ara|8ara|9ara.json` — yayın kayıtları (A/B: foto=A, kinetic=B, genz=C, anim=D, sıra dışı=E).
 - Son yayınlar: 98 Derinkuyu (YT rLeUWhO4DKY, ~1.035 izlenme ilk 13 saat), 99 Kekova (YT iPcj5EEM7Qc,
-  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30), 102 Pamukkale (pC0X6IF-GR0), 103 Trabzonspor (5MYH7nM-qG8), 104 Nemrut (9vFxW1B9lDw), 105 FB–TS derbi (bYxF5YVyrY0, 12 Ara 21:30; Pexels pack17).
+  ~1.010), 100 Salda (YT _4UYZexTvV0, IG 10 Ara 12:30), 101 James Webb ay adayı (gündem; YT i_hB2zdMp3E, IG+YT 10 Ara 21:30), 102 Pamukkale (pC0X6IF-GR0), 103 Trabzonspor (5MYH7nM-qG8), 104 Nemrut (9vFxW1B9lDw), 105 FB–TS derbi (foto konsepti, YT CtAD-4FQuk8, 12 Ara 21:30; ilk sürüm bYxF5YVyrY0 gizlide, IG'deki ilk sürüm taslaklarda).
 - EC2 YouTube Studio'da planlarken saat dilimi menüsünden (GMT+03:00) seç ya da UTC saat gir; saat kutusuna JS ile focus verip yaz. Pazar günleri haftalık performans raporu sözü verildi.
 - Takipçi planı (kullanıcı onayladı): seri + "Yarın:" kapanışı + sabit saatler + profil kapakları
   (`r/kapaklar/`). Bio önerisi kullanıcıya verildi; öne çıkanları kullanıcı uygulamadan ekleyecek.
