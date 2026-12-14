@@ -38,7 +38,9 @@ her şey bu depoda tutulur.
 - Bölüm 4 Pamukkale Antik Havuzu (102, 11 Ara 12:30, YT pC0X6IF-GR0).
 - Bölüm 5 Nemrut Dağı (104, 12 Ara 12:30, YT 9vFxW1B9lDw; n1-n4 klipleri kullanıldı).
 - Bölüm 6 Sümela (106, 13 Ara 12:30, YT LoZ9nraNzGE; Pexels 33550575/64/65/66, 33576484).
-- **Bölüm 7 sözü verildi: İshak Paşa Sarayı — yapımı 99 yıl süren saray** (1685'te başladı, 1784'te tamamlandı; Doğubayazıt, Ağrı).
+- Bölüm 7 İshak Paşa (107, 15 Ara 12:30, YT iG2SBkQCNUc).
+- **Bölüm 8 sözü verildi: Ani — "1001 kiliseli" kayıp şehir** (Kars; doğrula).
+- 13–14 Ara video yapılmadı (kullanıcı yoktu). 108: FB 3-1 TS seri bitti (foto konsepti, YT yIk4-JU6PAU, 15 Ara 21:30).
 - Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
   `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
@@ -63,6 +65,7 @@ her şey bu depoda tutulur.
 
 ## Drive / Envato
 - Kullanıcı Envato Elements'ten indirdiği klipleri Google Drive 'SocialProject' klasörüne (id 1eLi95o1frOf3zSySZ0AxBu8J22jn6ebj) atar; Drive bağlantısıyla çekilir. Envato'da yeterli klip yoksa Pexels.
+- Commons görselleri: en.wikipedia.org sekmesinde commons API (origin=*) + upload.wikimedia thumb fetch → blob indir (CORS açık).
 - PC Chrome'da pexels.com'dan ikinci blob indirmesi sessizce engelleniyor: dosya URL'sine (videos.pexels.com/video-files/...) doğrudan navigate et, doğrudan İndirilenler'e iner.
 
 ## Pexels paketi (EC2 Chrome, pexels.com sekmesinde JS)

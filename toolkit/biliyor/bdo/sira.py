@@ -165,7 +165,7 @@ def counter(im, t, t0, t1, val, label, y=560, pre="", suf=""):
         return
     a = ease((t - t0) / 0.25) * (1 - ease((t - t1) / 0.4))
     u = ease((t - t0) / 1.1)
-    n = pre + (f"{round(val * u):,}".replace(",", ".") if (val >= 1000 and not 1900 <= val <= 2100) else str(round(val * u))) + suf
+    n = pre + (f"{round(val * u):,}".replace(",", ".") if (val >= 1000 and not (1000 <= val <= 2100 and not suf.strip())) else str(round(val * u))) + suf
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     s = 1 + 0.12 * max(0, 1 - abs((t - t0 - 1.15) / 0.18))
