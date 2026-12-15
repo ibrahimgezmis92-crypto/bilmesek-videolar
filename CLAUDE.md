@@ -51,7 +51,8 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - Bölüm 5 Nemrut Dağı (104, 12 Ara 12:30, YT 9vFxW1B9lDw; n1-n4 klipleri kullanıldı).
 - Bölüm 6 Sümela (106, 13 Ara 12:30, YT LoZ9nraNzGE; Pexels 33550575/64/65/66, 33576484).
 - Bölüm 7 İshak Paşa (107, 15 Ara 12:30, YT iG2SBkQCNUc).
-- **Bölüm 8 sözü verildi: Ani — "1001 kiliseli" kayıp şehir** (Kars; doğrula).
+- Bölüm 8 Ani (109, 16 Ara 12:30, YT dd5j1GjKkKY; Commons fotoğrafları ffmpeg ile kayan klibe çevrildi: scale=-2:2100,crop=1080:1920 pan).
+- **Bölüm 9 sözü verildi: Göbeklitepe — "11.000 yıllık gizemli tapınak"** (Şanlıurfa; yaş ~11.600 yıl, doğrula).
 - 13–14 Ara video yapılmadı (kullanıcı yoktu). 108: FB 3-1 TS seri bitti (foto konsepti, YT yIk4-JU6PAU, 15 Ara 21:30).
 - Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
