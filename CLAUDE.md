@@ -17,6 +17,18 @@ her şey bu depoda tutulur.
    + menüsünden "Add folder" ile ekler. Pexels paketleri oraya iner → device_stage_files.
 5. Büyük video/medya dosyalarını depoya koyma; yalnızca toolkit ve kayıtlar.
 
+## Claude Code skill'leri (`.claude/skills/`, 15 Ara)
+Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir. Kaynaklar ve sürüm hash'leri `skills-lock.json`'da.
+- **HyperFrames** (heygen-com/hyperframes, Apache-2.0): `/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`,
+  `/media-use`, `/style-sampling`, `/reverse-any-video`. HTML → MP4 animasyon. Ses için ElevenLabs akışımız kalır
+  (media-use'un HeyGen/Gemini TTS'i API anahtarı ister, kullanma).
+- **Remotion** (remotion-dev/skills): `remotion-*` 14 skill. Remotion lisansı tek kişi/küçük ekip için ücretsiz.
+- **YouTube** (agricidaniel/claude-youtube, MIT): `/youtube hook|seo|shorts|ideate|analyze...`. `execution/` betikleri
+  YouTube API anahtarı ister; anahtar girilmez, sadece metin tarafı kullanılır.
+- Render için sunucuda Node.js 22+, FFmpeg ve Chromium/Chrome gerekir.
+- Güncelleme: `npx skills update -p -y` (sonra commit). Yeni ekleme: `npx skills add <sahip>/<repo> -a claude-code --copy -y -s <skill>`.
+- Skill'ler yalnızca araçtır; yukarıdaki ve aşağıdaki kanal kuralları (telif, sahne tekrarı yok, sıra dışı serisi formatı) geçerlidir.
+
 ## Kurallar (kullanıcının koyduğu)
 - Domuz, alkol, sigara görseli yok. Futbol/siyaset tarafsız, siyasi konu yok.
 - Gerçek kişi fotoğrafı/yayın klibi indirme. Telifli haber fotoğrafı yok.
