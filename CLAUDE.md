@@ -80,7 +80,10 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
   Dosya girdisi gizli: önce JS ile `HTMLInputElement.prototype.click`'i yakalayıp input'u DOM'a ekle, sonra file_upload.
   Kapak: "Küçük resim → Görsel yükle". DİKKAT: tarayıcı saat dilimi UTC; TR saatinden 3 çıkar (21:30 → 18:30, 12:30 → 09:30).
 - 13–14 Ara video yapılmadı (kullanıcı yoktu). 108: FB 3-1 TS seri bitti (foto konsepti, YT yIk4-JU6PAU, 15 Ara 21:30).
-- Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
+- **Plan (16 Ara kullanıcı kararı): günde 4 video — 10:00, 13:00, 19:00, 23:00 (TR)** = UTC 07:00, 10:00,
+  16:00, 20:00. (Eski düzen 12:30/21:30 bitti; 16 Ara'da deprem 19:45, Göbeklitepe 22:00'ye çekildi.)
+  Instagram planlı Reel'in saati "⋯ → Gönderiyi yönet → Gönderiyi Yeniden Planla" ile değişir; saat/dakika
+  spinbutton'larına yazma çalışmaz, ok tuşlarıyla (Up/Down) ayarla. Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte
   `badge: "BÖLÜM N"`. YouTube'da her videoya soru içeren yorum yaz ve sabitle.
 - Örnek spec'ler: `r/specs_sira/spec98|99|100.json` (+ words.json'lar).
