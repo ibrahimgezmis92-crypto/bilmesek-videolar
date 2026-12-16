@@ -13,15 +13,22 @@ SANS, SANS_R = FT + "liberation/LiberationSans-Bold.ttf", FT + "liberation/Liber
 DJB, DJR = FT + "dejavu/DejaVuSans-Bold.ttf", FT + "dejavu/DejaVuSans.ttf"
 EMO = FT + "noto/NotoColorEmoji.ttf"
 _fc, _ec, _img = {}, {}, {}
+def font_path(p):
+    """The Linux path if it exists; otherwise the same file name in $BDO_FONTS, ~/tools/fonts or toolkit/fonts (Windows)."""
+    if os.path.exists(p): return p
+    here, name = os.path.dirname(os.path.abspath(__file__)), os.path.basename(p)
+    for d in (os.environ.get("BDO_FONTS"), os.path.expanduser("~/tools/fonts"), os.path.join(here, "..", "fonts"), os.path.join(here, "..", "..", "fonts")):
+        if d and os.path.exists(os.path.join(d, name)): return os.path.join(d, name)
+    return p
 def F(p, s):
     k = (p, int(s))
-    if k not in _fc: _fc[k] = ImageFont.truetype(p, max(8, int(s)))
+    if k not in _fc: _fc[k] = ImageFont.truetype(font_path(p), max(8, int(s)))
     return _fc[k]
 def emoji(ch, size):
     ch = ch.replace("️", ""); k = (ch, int(size))
     if k not in _ec:
         im = Image.new("RGBA", (180, 180), (0, 0, 0, 0))
-        ImageDraw.Draw(im).text((90, 90), ch, font=ImageFont.truetype(EMO, 109), embedded_color=True, anchor="mm")
+        ImageDraw.Draw(im).text((90, 90), ch, font=ImageFont.truetype(font_path(EMO), 109), embedded_color=True, anchor="mm")
         im = im.crop(im.getbbox() or (0, 0, 1, 1)); s = size / max(im.size)
         _ec[k] = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
     return _ec[k]

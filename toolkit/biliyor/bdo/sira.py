@@ -1,6 +1,6 @@
 """'Sıra dışı yerler' template: full-bleed real footage, serif hook, pin tag,
 karaoke captions, per-topic overlays (depth gauge, counters, binary CTA)."""
-import json, subprocess, sys, math
+import json, os, subprocess, sys, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -11,8 +11,20 @@ SANS = FD + "BricolageGrotesque-Bold.ttf"
 YEL = (255, 214, 10)
 
 
+def font_path(p):
+    """The original path if it exists; otherwise the same file name in $BDO_FONTS, ~/tools/fonts or toolkit/fonts (Windows)."""
+    if os.path.exists(p):
+        return p
+    here, name = os.path.dirname(os.path.abspath(__file__)), os.path.basename(p)
+    for d in (os.environ.get("BDO_FONTS"), os.path.expanduser("~/tools/fonts"),
+              os.path.join(here, "..", "..", "fonts"), os.path.join(here, "..", "fonts")):
+        if d and os.path.exists(os.path.join(d, name)):
+            return os.path.join(d, name)
+    return p
+
+
 def F(p, s):
-    return ImageFont.truetype(p, s)
+    return ImageFont.truetype(font_path(p), s)
 
 
 def up(s):
