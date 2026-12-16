@@ -55,9 +55,10 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - Bölüm 6 Sümela (106, 13 Ara 12:30, YT LoZ9nraNzGE; Pexels 33550575/64/65/66, 33576484).
 - Bölüm 7 İshak Paşa (107, 15 Ara 12:30, YT iG2SBkQCNUc).
 - Bölüm 8 Ani (109, 16 Ara 12:30, YT dd5j1GjKkKY; Commons fotoğrafları ffmpeg ile kayan klibe çevrildi: scale=-2:2100,crop=1080:1920 pan).
-- Bölüm 9 Göbeklitepe (110, 17 Ara 12:30, YT + IG planlı). İlk "animasyon + stok" karışık bölüm (aşağıya bak).
-- 111: Malatya Pütürge 4,7 depremi (gündem, 16 Ara 21:30, YT + IG planlı; AFAD 13:45, derinlik 9,7 km).
-- **Bölüm 10 sözü verildi: Çatalhöyük — "Kapısı olmayan 9.000 yıllık şehir"** (Konya; kullanıcı onayladı, 16 Ara).
+- Bölüm 9 Göbeklitepe (110, 16 Ara 22:00, YT TW53tE7C-34 + IG). İlk "animasyon + stok" karışık bölüm (aşağıya bak).
+- 111: Malatya Pütürge 4,7 depremi (gündem, 16 Ara 19:45, YT nmedz4m_HNw + IG; AFAD 13:45, derinlik 9,7 km).
+- Bölüm 10 Çatalhöyük (113, 17 Ara 13:00 için hazırlandı; onay bekliyor). Son kartta Bölüm 11 = Hattuşa Yerkapı tüneli.
+- 17 Ara diğerleri (onay bekliyor): 112 Yerli Malı Haftası 10:00, 114 Tuzlu Kahve Gökhan/Serkan Keskin kulisi 19:00, 115 Kestane 400 TL 23:00.
 
 ## Kapaklar (16 Ara, kullanıcı isteği): her videoya ÖZEL kapak
 - Kare yakalama değil; eski marka kartı: `python toolkit/biliyor/story/story.py --kapak OUT.jpg "Soru?" "emoji" --etiket "ÜST ETİKET"`
@@ -72,6 +73,11 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
   `hf.ps1 <sahne> check|snapshot <saniyeler>|render` → `out.mp4`. SVG gruplarında ölçek için `svgOrigin` kullan.
 - sira.py spec'inde animasyon klibini `zoom: [0.863, 0.885]` ile koy (Clip 1.16 kaplama yapar; 0.863 = tam kare,
   0.862 altı "box offset can't be negative" hatası verir). Stok/Commons sahneleriyle dönüşümlü kullan.
+- Animasyon sahnelerine `"loop": false` ekle (sira.py 17 Ara): yoksa sahne aralığı klipten uzunsa klip başa sarar.
+- GSAP ile SVG `<g transform=...>` öğesine x/y/scale verme: transform'u ezer, öğe kayar. İç `<g>` ile sarmala.
+- Görsel hattı (toolkit/media): `commons.py` (ara+indir, used_media atlar) → `sheet.py` (temas sayfası) →
+  `hires.py` (seçileni büyük indir; 429 alırsa 1920'lik kalır) → `still.py CAND RAW c01:0.5` (dikey sabit klip, sayı = yatay odak).
+  `words.py` ElevenLabs kelime zamanlarından altyazı grupları üretir. Sonraki kartta üst yazı: `"top": "BUGÜN 13:00"`.
 
 ## Video kalitesi (16 Ara, kullanıcı şikâyeti)
 - 110/111'de platforma yüklenen dosya, ana çıktının (~3 Mbps) ~0,8 Mbps'e İKİNCİ KEZ sıkıştırılmış kopyasıydı →
@@ -94,9 +100,9 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - Örnek spec'ler: `r/specs_sira/spec98|99|100.json` (+ words.json'lar).
 - Overlay türleri: bars (puan durumu çubukları), thermo (termometre), columns (sütun devrilmesi + su), hook, depth, counter(pre/suf), dots, route, mars, curve (ışık eğrisi), sizes (boyut karşılaştırma), cta(t1), next. Spec'te `badge` ("BÖLÜM N"/"GÜNDEM") ve `note` ("Temsili görseller") alanları var.
 - Render: `python3 /home/claude/biliyor/bdo/sira.py spec.json ses.wav out.mp4`
-  sonra sıkıştır:
-  `-c:v libx264 -b:v 850k -maxrate 1000k -bufsize 1800k -preset veryfast -c:a aac -b:a 96k -movflags +faststart`
-  (file_upload sınırı 3.8 MB). Kapak: 1.6. saniyedeki kare (`-ss 1.6 -frames:v 1 -q:v 3`).
+  Yerleşik tarayıcı file_upload sınırı artık 10 MB (eski 3.8 MB sınırı ve 850k sıkıştırma KALDIRILDI — kaliteyi bozuyordu).
+  Ana render ≤9,5 MB ise olduğu gibi yükle; büyükse TEK geçişte ana kaynaktan 2-pass x264 `-preset slow`,
+  hedef bitrate = 9,5 MB×8 / süre (ses 160k). Kapak: story.py ile özel kart (yukarıya bak).
 - Kare kontrolü: birkaç kareyi tile=4x2 ile birleştirip bak.
 
 ## ElevenLabs

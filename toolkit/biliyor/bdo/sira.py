@@ -39,12 +39,12 @@ def ease(x):
 class Clip:
     """Streams frames of a source video scaled to cover a slightly larger canvas."""
 
-    def __init__(self, path, start, zoom=(1.0, 1.12), pan=(0, 0)):
+    def __init__(self, path, start, zoom=(1.0, 1.12), pan=(0, 0), loop=True):
         self.zoom, self.pan = zoom, pan
         cw, ch = int(W * 1.16), int(H * 1.16)
         self.cw, self.ch = cw, ch
         self.p = subprocess.Popen(
-            ["ffmpeg", "-v", "error", "-stream_loop", "3", "-ss", str(start), "-i", path,
+            ["ffmpeg", "-v", "error"] + (["-stream_loop", "3"] if loop else []) + ["-ss", str(start), "-i", path,
              "-vf", f"scale={cw}:{ch}:force_original_aspect_ratio=increase,crop={cw}:{ch},fps={FPS}",
              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.last = None
@@ -444,14 +444,14 @@ def mound(im, t, t0, t1, h_label="≈50 m", w_label="≈150 m çap"):
     im.alpha_composite(lay)
 
 
-def nextcard(im, t, t0, title, sub):
+def nextcard(im, t, t0, title, sub, top="YARIN"):
     if t < t0:
         return
     k = ease((t - t0) / 0.35)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(lay).rounded_rectangle((60, 520, W - 60, 1260), 40, fill=(10, 16, 40, int(170 * k)))
     d = ImageDraw.Draw(lay)
-    text_c(d, 560 - (1 - k) * 40, "YARIN", F(SANS, 64), (*YEL, int(255 * k)))
+    text_c(d, 560 - (1 - k) * 40, top, F(SANS, 64), (*YEL, int(255 * k)))
     text_c(d, 650 - (1 - k) * 40, title, F(SERIF, 150), (255, 255, 255, int(255 * k)), 4, (0, 0, 0, int(160 * k)))
     fs = F(SANS, 56)
     words, lines, cur = sub.split(), [], ""
@@ -510,7 +510,7 @@ def main(spec_path, audio, out):
             if clip:
                 clip.close()
             s = scenes[j]
-            clip = Clip(s["src"], s.get("ss", 0.3), tuple(s.get("zoom", (1.0, 1.12))), tuple(s.get("pan", (0, 0))))
+            clip = Clip(s["src"], s.get("ss", 0.3), tuple(s.get("zoom", (1.0, 1.12))), tuple(s.get("pan", (0, 0))), s.get("loop", True))
             si = j
             prev_end = None
         s = scenes[j]
@@ -551,7 +551,7 @@ def main(spec_path, audio, out):
             elif k == "mound":
                 mound(im, t, o["t0"], o["t1"])
             elif k == "next":
-                nextcard(im, t, o["t0"], o["title"], o["sub"])
+                nextcard(im, t, o["t0"], o["title"], o["sub"], o.get("top", "YARIN"))
             elif k == "cta":
                 cta(im, t, o["t0"], o["a"], o["b"], o.get("t1", 999))
         karaoke(im, t, words, sp["groups"])
