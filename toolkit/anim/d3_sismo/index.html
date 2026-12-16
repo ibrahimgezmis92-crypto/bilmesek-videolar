@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f1424; }
+  #root { position: relative; width: 1080px; height: 1920px; font-family: "Bricolage", sans-serif; overflow: hidden; }
+  #svg { position: absolute; left: 0; top: 0; }
+  #title { position: absolute; left: 0; top: 250px; width: 1080px; text-align: center; color: #f3ead8; font-size: 64px; line-height: 1.15; }
+  #title b { color: #d58a4f; }
+  .tag { position: absolute; font-size: 34px; color: #8b93a8; }
+  #felt { color: #d58a4f; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.2" data-width="1080" data-height="1920">
+  <div id="scene" class="clip" data-start="0" data-duration="4.2" data-track-index="0">
+    <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path id="tr1" fill="none" stroke="#8b93a8" stroke-width="3" />
+      <path id="tr2" fill="none" stroke="#8b93a8" stroke-width="3" />
+      <path id="tr3" fill="none" stroke="#8b93a8" stroke-width="3" />
+    </svg>
+    <div id="title">Her yıl <b>binlerce</b> deprem</div>
+    <div id="quiet" class="tag" style="left:110px; top:560px;">hissedilmeyen</div>
+    <div id="felt" class="tag" style="left:620px; top:900px;">hissedilen</div>
+  </div>
+</div>
+<script>
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function trace(y, events) {
+    let d = `M90 ${y}`;
+    for (let x = 90; x <= 990; x += 6) {
+      let a = 4 + rnd() * 6;
+      for (const [ex, amp] of events) { const k = Math.abs(x - ex); if (k < 60) a += amp * (1 - k / 60); }
+      d += ` L${x} ${(y + (x % 12 === 0 ? -a : a)).toFixed(1)}`;
+    }
+    return d;
+  }
+  document.getElementById("tr1").setAttribute("d", trace(680, [[300, 22], [720, 18]]));
+  document.getElementById("tr2").setAttribute("d", trace(860, [[500, 26], [840, 150]]));
+  document.getElementById("tr3").setAttribute("d", trace(1100, [[220, 20], [460, 16], [760, 24]]));
+  const paths = ["#tr1", "#tr2", "#tr3"].map(s => document.querySelector(s));
+  paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  gsap.set(["#title", "#quiet", "#felt"], { opacity: 0, y: 20 });
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#title", { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+  paths.forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: 1.4, ease: "none" }, 0.1 + i * 0.45));
+  tl.to("#quiet", { opacity: 1, y: 0, duration: 0.3 }, 0.8)
+    .to("#tr2", { stroke: "#d58a4f", duration: 0.3 }, 1.9)
+    .to("#felt", { opacity: 1, y: 0, duration: 0.3 }, 1.9)
+    .to({}, { duration: 0.01 }, 4.15);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

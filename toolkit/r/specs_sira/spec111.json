@@ -1,0 +1,20 @@
+{"dur": 35.3, "badge": "GÜNDEM", "note": "Temsili görseller", "logo": "C:/Users/Administrator/git/bilmesek-videolar/toolkit/r/assets/logo-navy.png",
+"words": [["Malatya",0.16,0.64],["bugün",0.72,0.96],["4,7",1.04,1.84],["ile",1.96,2.08],["sallandı!",2.12,2.92],["Pütürge",3.2,3.52],["merkezli",3.6,4.0],["deprem,",4.08,4.64],["9,7",4.68,5.52],["kilometre",5.6,6.0],["derinlikte",6.08,6.56],["oldu",6.68,6.88],["ve",7.04,7.2],["çevre",7.24,7.52],["illerde",7.68,7.92],["de",8.0,8.08],["hissedildi.",8.16,8.96],["Peki",9.093,9.36],["4,7",9.52,10.32],["ne",10.48,10.56],["kadar",10.64,10.88],["güçlü?",10.96,11.6],["Deprem",11.72,12.0],["büyüklüğünde",12.04,12.64],["her",12.76,12.88],["1",12.96,13.04],["puan,",13.12,13.52],["yaklaşık",13.56,14.08],["32",14.16,14.56],["kat",14.64,14.8],["daha",14.88,15.04],["fazla",15.12,15.36],["enerji",15.44,15.76],["demek.",15.84,16.32],["2",16.4,16.56],["puan",16.64,16.88],["fark,",16.96,17.44],["1.000",17.52,17.6],["kattan",17.68,18.08],["fazla.",18.16,18.8],["Yani",18.84,19.2],["6",19.32,19.44],["Şubat'taki",19.52,20.24],["7,7'lik",20.32,21.2],["deprem,",21.28,21.76],["bugünkünden",21.84,22.4],["yaklaşık",22.48,22.96],["32.000",23.04,23.6],["kat",23.68,23.84],["daha",23.92,24.08],["fazla",24.16,24.4],["enerji",24.48,24.8],["açığa",24.84,25.12],["çıkardı.",25.16,25.84],["Türkiye'de",26.04,26.4],["her",26.52,26.64],["yıl",26.68,26.88],["binlerce",26.96,27.36],["deprem",27.44,27.72],["oluyor",27.76,28.0],["ama",28.24,28.4],["çoğunu",28.48,28.8],["hissetmiyoruz",28.933,29.52],["bile.",29.6,30.08],["Deprem",30.16,30.4],["çantan",30.44,30.72],["hazır",30.76,30.96],["mı?",31.04,31.36],["Yorumlara",31.44,31.84],["yaz!",31.88,32.4]],
+"groups": [[0.16,2.92],[3.2,4.64],[4.68,6.56],[6.68,7.52],[7.68,8.96],[9.093,11.6],[11.72,13.52],[13.56,14.8],[14.88,16.32],[16.4,18.8],[18.84,21.76],[21.84,23.84],[23.92,25.84],[26.04,27.72],[27.76,30.08],[30.16,31.36],[31.44,32.4]],
+"scenes": [
+ {"t": 0, "src": "C:/Users/Administrator/work/v111/raw/c08.mp4", "ss": 0, "zoom": [1.0, 1.12]},
+ {"t": 3.1, "src": "C:/Users/Administrator/work/v111/raw/c03.mp4", "ss": 0, "zoom": [1.1, 1.0], "dark": 0.1},
+ {"t": 4.6, "src": "C:/Users/Administrator/work/anim/d1_derinlik/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 9.0, "src": "C:/Users/Administrator/work/v111/raw/c09.mp4", "ss": 0, "zoom": [1.12, 1.0], "dark": 0.1},
+ {"t": 11.7, "src": "C:/Users/Administrator/work/v111/raw/c01.mp4", "ss": 0, "zoom": [1.0, 1.12], "dark": 0.1},
+ {"t": 13.5, "src": "C:/Users/Administrator/work/anim/d2_enerji/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 18.8, "src": "C:/Users/Administrator/work/v111/raw/c05.mp4", "ss": 0, "zoom": [1.0, 1.12], "dark": 0.2},
+ {"t": 21.8, "src": "C:/Users/Administrator/work/anim/d4_kiyas/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 26.0, "src": "C:/Users/Administrator/work/anim/d3_sismo/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 30.1, "src": "C:/Users/Administrator/work/v111/raw/c12.mp4", "ss": 0, "zoom": [1.0, 1.1], "dark": 0.4},
+ {"t": 32.45, "src": "C:/Users/Administrator/work/v111/raw/c04.mp4", "ss": 3, "zoom": [1.0, 1.08], "dark": 0.45}],
+"overlays": [
+ {"k": "hook", "lines": ["MALATYA", "4,7 İLE SALLANDI"], "place": "Pütürge · bugün 13:45", "out": 3.0},
+ {"k": "cta", "t0": 30.2, "t1": 32.45, "a": "HAZIR", "b": "DEĞİL"},
+ {"k": "next", "t0": 32.5, "title": "BÖLÜM 9", "sub": "12:30 · Tarımdan önce yapılan 11.600 yıllık tapınak"}],
+"afilter": "anoisesrc=c=brown:a=0.05:r=44100:d=36,lowpass=f=220,volume=0.6[n];[1:a]apad=pad_dur=3.2,loudnorm=I=-14:TP=-1.5,aresample=44100[v];[v][n]amix=inputs=2:duration=first:normalize=0[a]"}

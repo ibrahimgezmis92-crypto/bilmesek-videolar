@@ -7,6 +7,9 @@ her şey bu depoda tutulur.
 ## Kurulum (yeni oturumun ilk işi)
 1. Bu depo `/home/claude/bilmesek-videolar` altında. Çalıştır: `bash toolkit/setup.sh`
    (araçları /home/claude/r, /home/claude/biliyor ve unpack9.py olarak yerleştirir).
+   **Windows sunucu (16 Ara):** depo `C:\Users\Administrator\git\bilmesek-videolar`; Python/ffmpeg
+   `%USERPROFILE%\tools\python` ve `%USERPROFILE%\tools\bin` (PATH'e ekle, `PYTHONUTF8=1`). Çalışma klasörü `~/work/vNNN`.
+   JSON'u UTF-8 BOM'suz yaz (PowerShell Set-Content kullanma).
 2. **Her video planlandıktan sonra** `bash toolkit/sync.sh "Video N: konu"` çalıştır →
    konular.txt, used_*.json, ab_test_*.json ve kod depoya işlenir. Böylece cihaz/oturum değişse
    de hiçbir kayıt kaybolmaz.
@@ -52,7 +55,24 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - Bölüm 6 Sümela (106, 13 Ara 12:30, YT LoZ9nraNzGE; Pexels 33550575/64/65/66, 33576484).
 - Bölüm 7 İshak Paşa (107, 15 Ara 12:30, YT iG2SBkQCNUc).
 - Bölüm 8 Ani (109, 16 Ara 12:30, YT dd5j1GjKkKY; Commons fotoğrafları ffmpeg ile kayan klibe çevrildi: scale=-2:2100,crop=1080:1920 pan).
-- **Bölüm 9 sözü verildi: Göbeklitepe — "11.000 yıllık gizemli tapınak"** (Şanlıurfa; yaş ~11.600 yıl, doğrula).
+- Bölüm 9 Göbeklitepe (110, 17 Ara 12:30, YT + IG planlı). İlk "animasyon + stok" karışık bölüm (aşağıya bak).
+- 111: Malatya Pütürge 4,7 depremi (gündem, 16 Ara 21:30, YT + IG planlı; AFAD 13:45, derinlik 9,7 km).
+- **Bölüm 10 sözü verildi: "Kapısı olmayan 9.000 yıllık şehir"** (Çatalhöyük olarak düşünüldü, kullanıcı onayı bekleniyor).
+
+## Animasyon + stok karışık kurgu (16 Ara, kullanıcı isteği)
+- Kullanıcı referansı: düz vektör, koyu lacivert zemin. Palet: zemin #0f1424, turuncu #d58a4f, krem #f3ead8, gri #8b93a8.
+  Font: BricolageGrotesque-Bold + Lora-Bold.
+- Her animasyon sahnesi ayrı HyperFrames projesi: `~/work/anim/<sahne>/index.html` (GSAP, `window.__timelines["main"]`),
+  `hf.ps1 <sahne> check|snapshot <saniyeler>|render` → `out.mp4`. SVG gruplarında ölçek için `svgOrigin` kullan.
+- sira.py spec'inde animasyon klibini `zoom: [0.863, 0.885]` ile koy (Clip 1.16 kaplama yapar; 0.863 = tam kare,
+  0.862 altı "box offset can't be negative" hatası verir). Stok/Commons sahneleriyle dönüşümlü kullan.
+
+## Yayınlama (16 Ara, kullanıcı kararı)
+- Buffer KULLANILMAZ (yükleme sorunlu, kapak eklenemiyor). YouTube Studio + Meta Business Suite, yerleşik tarayıcıdan.
+- YouTube Studio: dosya `find type="file"` ile yüklenir; saat listesinden seçilir (yazmak çalışmaz); kapak = 1.6 sn karesi.
+- Meta Business Suite: `business.facebook.com/latest/reels_composer?business_id=1195548356471176&asset_id=1386731214534780`.
+  Dosya girdisi gizli: önce JS ile `HTMLInputElement.prototype.click`'i yakalayıp input'u DOM'a ekle, sonra file_upload.
+  Kapak: "Küçük resim → Görsel yükle". DİKKAT: tarayıcı saat dilimi UTC; TR saatinden 3 çıkar (21:30 → 18:30, 12:30 → 09:30).
 - 13–14 Ara video yapılmadı (kullanıcı yoktu). 108: FB 3-1 TS seri bitti (foto konsepti, YT yIk4-JU6PAU, 15 Ara 21:30).
 - Plan: günde 2 video, 12:30 (seri) ve 21:30 (gündem). Her videoda iki seçenekli yorum CTA'sı,
   "Kaydet" + "arkadaşına gönder", sonunda "YARIN · BÖLÜM N" kartı (`next` overlay), sol üstte

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f1424; }
+  #root { position: relative; width: 1080px; height: 1920px; font-family: "Bricolage", sans-serif; overflow: hidden; }
+  #svg { position: absolute; left: 0; top: 0; }
+  .lb { position: absolute; left: 470px; color: #f3ead8; font-size: 46px; line-height: 1.05; }
+  .lb small { display: block; color: #8b93a8; font-size: 34px; }
+  .lb.hi { color: #d58a4f; }
+  #gap { position: absolute; left: 150px; top: 600px; width: 220px; text-align: right; color: #d58a4f; font-size: 56px; line-height: 1; }
+  #gap small { display: block; font-size: 32px; color: #8b93a8; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.4" data-width="1080" data-height="1920">
+  <div id="scene" class="clip" data-start="0" data-duration="5.4" data-track-index="0">
+    <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <line id="axis" x1="420" y1="330" x2="420" y2="1260" stroke="#8b93a8" stroke-width="5" stroke-linecap="round" />
+      <path id="brk" d="M392 345 L380 345 L380 870 L392 870" stroke="#d58a4f" stroke-width="5" fill="none" />
+      <g id="p1"><circle cx="420" cy="345" r="20" fill="#d58a4f" />
+        <path d="M890 300 h110 v26 h-36 v70 h-38 v-70 h-36 z" fill="#d58a4f" /></g>
+      <g id="p2"><circle cx="420" cy="870" r="16" fill="#f3ead8" />
+        <path d="M890 835 h22 v60 h-22 z M950 835 h22 v60 h-22 z M882 822 h98 v16 h-98 z" fill="#f3ead8" /></g>
+      <g id="p3"><circle cx="420" cy="1010" r="16" fill="#f3ead8" />
+        <path d="M890 1040 L936 975 L982 1040 z" fill="#f3ead8" /></g>
+      <g id="p4"><circle cx="420" cy="1260" r="12" fill="#8b93a8" /></g>
+    </svg>
+    <div id="l1" class="lb hi" style="top:310px;">GÖBEKLİTEPE<small>11.600 yıl önce</small></div>
+    <div id="l2" class="lb" style="top:835px;">STONEHENGE<small>~5.000 yıl önce</small></div>
+    <div id="l3" class="lb" style="top:975px;">PİRAMİTLER<small>~4.600 yıl önce</small></div>
+    <div id="l4" class="lb" style="top:1236px; color:#8b93a8; font-size:40px;">BUGÜN</div>
+    <div id="gap">6.000<small>yıl fark</small></div>
+  </div>
+</div>
+<script>
+  gsap.set("#axis", { attr: { y2: 330 } });
+  gsap.set(["#p1", "#p2", "#p3", "#p4"], { opacity: 0, scale: 0.4, transformOrigin: "420px 50%" });
+  gsap.set(["#l1", "#l2", "#l3", "#l4", "#gap"], { opacity: 0, x: -20 });
+  const brk = document.getElementById("brk"); const BL = brk.getTotalLength();
+  gsap.set(brk, { strokeDasharray: BL, strokeDashoffset: BL });
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#p1", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0)
+    .to("#l1", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05)
+    .to("#axis", { attr: { y2: 1260 }, duration: 1.2, ease: "power2.inOut" }, 0.3)
+    .to(["#p4", "#l4"], { opacity: 1, scale: 1, x: 0, duration: 0.3 }, 1.3)
+    .to("#p2", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0.55)
+    .to("#l2", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.6)
+    .to(brk, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 1.2)
+    .to("#gap", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.35)
+    .to("#p3", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 2.45)
+    .to("#l3", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 2.5)
+    .to({}, { duration: 0.01 }, 5.35);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

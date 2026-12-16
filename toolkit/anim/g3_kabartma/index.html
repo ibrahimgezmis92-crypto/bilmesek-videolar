@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f1424; }
+  #root { position: relative; width: 1080px; height: 1920px; font-family: "Bricolage", sans-serif; overflow: hidden; }
+  #svg { position: absolute; left: 0; top: 0; }
+  .nm { position: absolute; left: 600px; color: #f3ead8; font-size: 64px; }
+  #ttl { position: absolute; left: 0; top: 230px; width: 1080px; text-align: center; color: #8b93a8; font-size: 40px; letter-spacing: 3px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.6" data-width="1080" data-height="1920">
+  <div id="scene" class="clip" data-start="0" data-duration="3.6" data-track-index="0">
+    <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#d58a4f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(150 330)">
+        <path class="dr" id="fox" d="M60 150 Q50 96 120 100 L250 100 Q262 80 270 58 L282 92 L296 62 L300 96 Q330 104 352 124 Q330 136 300 136 Q290 150 280 160 L282 205 M250 140 L250 205 M140 140 L136 205 M110 145 L100 205 M60 150 Q20 140 10 100 Q8 70 30 60 Q40 100 80 108" />
+      </g>
+      <g transform="translate(150 640)">
+        <path class="dr" id="snake" d="M10 150 C50 70 100 70 140 150 S230 230 270 150 S330 90 360 120" />
+        <circle class="dr" cx="368" cy="122" r="12" />
+      </g>
+      <g transform="translate(150 930)">
+        <path class="dr" id="vult" d="M180 120 L20 50 L70 92 L10 100 L80 122 L40 142 L160 140 L150 210 L180 186 L210 210 L200 140 L320 142 L280 122 L350 100 L290 92 L340 50 Z M180 120 Q172 92 184 80 Q200 74 204 92 L196 100" />
+      </g>
+    </svg>
+    <div id="ttl">DİKİLİTAŞLARDAKİ KABARTMALAR</div>
+    <div id="n1" class="nm" style="top:440px;">TİLKİ</div>
+    <div id="n2" class="nm" style="top:740px;">YILAN</div>
+    <div id="n3" class="nm" style="top:1040px;">AKBABA</div>
+  </div>
+</div>
+<script>
+  const dr = [...document.querySelectorAll(".dr")];
+  dr.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  gsap.set(["#n1", "#n2", "#n3", "#ttl"], { opacity: 0, x: 20 });
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#ttl", { opacity: 1, x: 0, duration: 0.3 }, 0)
+    .to(dr[0], { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 0.1)
+    .to("#n1", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.7)
+    .to(dr[1], { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" }, 1.1)
+    .to(dr[2], { strokeDashoffset: 0, duration: 0.15 }, 1.6)
+    .to("#n2", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.4)
+    .to(dr[3], { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 1.7)
+    .to("#n3", { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.95)
+    .to({}, { duration: 0.01 }, 3.55);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

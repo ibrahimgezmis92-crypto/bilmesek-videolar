@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f1424; }
+  #root { position: relative; width: 1080px; height: 1920px; font-family: "Bricolage", sans-serif; overflow: hidden; }
+  .lbl { position: absolute; left: 0; top: 250px; width: 1080px; text-align: center; }
+  .big { color: #f3ead8; font-size: 120px; line-height: 1; }
+  .sub { color: #d58a4f; font-size: 48px; margin-top: 14px; }
+  #svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.4" data-width="1080" data-height="1920">
+  <div id="scene" class="clip" data-start="0" data-duration="5.4" data-track-index="0">
+    <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <rect id="one" x="480" y="860" width="120" height="120" rx="10" fill="#d58a4f" />
+      <g id="g32"></g>
+      <g id="g1024"></g>
+    </svg>
+    <div id="l1" class="lbl"><div class="big">1 KAT</div><div class="sub">4,7 büyüklük</div></div>
+    <div id="l2" class="lbl"><div class="big">32 KAT</div><div class="sub">5,7 · 1 puan fazla</div></div>
+    <div id="l3" class="lbl"><div class="big">1.024 KAT</div><div class="sub">6,7 · 2 puan fazla</div></div>
+  </div>
+</div>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const g32 = document.getElementById("g32"), g1024 = document.getElementById("g1024");
+  // 32 squares: 4 columns x 8 rows, box 400x800 centred around y=850
+  for (let i = 0; i < 32; i++) {
+    const r = document.createElementNS(NS, "rect");
+    const c = i % 4, w = Math.floor(i / 4);
+    r.setAttribute("x", 340 + c * 104); r.setAttribute("y", 520 + w * 100);
+    r.setAttribute("width", 88); r.setAttribute("height", 88); r.setAttribute("rx", 8);
+    r.setAttribute("fill", "#d58a4f"); r.setAttribute("class", "s32");
+    g32.appendChild(r);
+  }
+  // 1024 squares: 32 x 32 in an 800px box
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 1024; i++) {
+    const r = document.createElementNS(NS, "rect");
+    const c = i % 32, w = Math.floor(i / 32);
+    r.setAttribute("x", 140 + c * 25); r.setAttribute("y", 520 + w * 25);
+    r.setAttribute("width", 21); r.setAttribute("height", 21); r.setAttribute("rx", 3);
+    r.setAttribute("fill", rnd() < 0.5 ? "#d58a4f" : "#c77a42"); r.setAttribute("class", "s1k");
+    r.dataset.o = rnd().toFixed(3);
+    g1024.appendChild(r);
+  }
+  const s32 = [...document.querySelectorAll(".s32")];
+  const s1k = [...document.querySelectorAll(".s1k")].sort((a, b) => a.dataset.o - b.dataset.o);
+  gsap.set(s32, { opacity: 0, scale: 0, transformOrigin: "50% 50%" });
+  gsap.set(s1k, { opacity: 0 });
+  gsap.set("#one", { scale: 0, transformOrigin: "540px 920px" });
+  gsap.set(["#l1", "#l2", "#l3"], { opacity: 0, y: 30 });
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#one", { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0)
+    .to("#l1", { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0)
+    .to("#one", { opacity: 0, duration: 0.2 }, 0.5)
+    .to("#l1", { opacity: 0, y: -20, duration: 0.2 }, 0.5)
+    .to(s32, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.02 }, 0.55)
+    .to("#l2", { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.55)
+    .to(s32, { opacity: 0, duration: 0.25 }, 2.8)
+    .to("#l2", { opacity: 0, y: -20, duration: 0.2 }, 2.8)
+    .to(s1k, { opacity: 1, duration: 0.12, stagger: 0.0007 }, 2.9)
+    .to("#l3", { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.9)
+    .to({}, { duration: 0.01 }, 5.35);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

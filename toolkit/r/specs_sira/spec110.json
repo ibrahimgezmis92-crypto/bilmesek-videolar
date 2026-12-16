@@ -1,0 +1,20 @@
+{"dur": 35.4, "badge": "BÖLÜM 9", "logo": "C:/Users/Administrator/git/bilmesek-videolar/toolkit/r/assets/logo-navy.png",
+"words": [["Tarım",0.08,0.32],["bile",0.4,0.56],["yokken",0.6,0.96],["insanlar",1.12,1.68],["dev",1.76,2.0],["bir",2.08,2.16],["tapınak",2.24,2.64],["inşa",2.72,2.96],["etti!",3.04,3.64],["Şanlıurfa,",3.92,4.8],["Göbeklitepe.",4.84,5.84],["Tam",6.04,6.24],["11.600",6.32,7.28],["yıllık.",7.36,7.92],["Yani",8.027,8.24],["Stonehenge'den",8.4,9.2],["6.000",9.28,9.68],["yıldan,",9.76,10.4],["Mısır",10.44,10.64],["piramitlerinden",10.72,11.52],["7.000",11.68,12.0],["yıl",12.08,12.24],["daha",12.28,12.48],["eski.",12.56,13.2],["T",13.28,13.36],["biçimli",13.44,13.76],["dikilitaşların",13.84,14.56],["boyu",14.64,14.88],["5,5",14.96,15.36],["metreyi,",15.44,16.08],["ağırlığı",16.16,16.64],["10",16.72,16.88],["tonu",16.96,17.16],["buluyor.",17.2,17.76],["Üzerlerinde",17.8,18.48],["tilki,",18.56,19.2],["yılan",19.24,19.52],["ve",19.6,19.68],["akbaba",19.76,20.16],["kabartmaları",20.2,20.8],["var.",20.88,21.2],["Üstelik",21.28,21.68],["bunu",21.76,22.08],["yazıyı",22.12,22.48],["ve",22.52,22.56],["tekerleği",22.64,23.12],["bilmeyen",23.2,23.6],["avcı",23.68,23.92],["toplayıcılar",24.0,24.56],["yaptı.",24.6,25.2],["Bugüne",25.28,25.52],["kadar",25.6,25.84],["alanın",25.92,26.32],["sadece",26.36,26.8],["küçük",26.88,27.08],["bir",27.12,27.2],["kısmı",27.28,27.52],["kazıldı.",27.56,28.24],["Sence",28.28,28.56],["burası",28.6,28.88],["bir",28.96,29.04],["tapınak",29.12,29.52],["mıydı,",29.56,30.08],["yoksa",30.133,30.4],["bir",30.44,30.48],["buluşma",30.56,30.96],["yeri",31.04,31.16],["mi?",31.2,31.52],["Yorumlara",31.6,31.92],["yaz!",32.0,32.48]],
+"groups": [[0.08,1.68],[1.76,3.64],[3.92,5.84],[6.04,7.92],[8.027,10.4],[10.44,13.2],[13.28,16.08],[16.16,17.76],[17.8,19.52],[19.6,21.2],[21.28,23.12],[23.2,25.2],[25.28,26.8],[26.88,28.24],[28.28,30.08],[30.133,31.52],[31.6,32.48]],
+"scenes": [
+ {"t": 0, "src": "C:/Users/Administrator/work/v110/raw/c28.mp4", "ss": 0, "zoom": [1.0, 1.12]},
+ {"t": 3.9, "src": "C:/Users/Administrator/work/v110/raw/c24.mp4", "ss": 0, "zoom": [1.1, 1.0]},
+ {"t": 6.0, "src": "C:/Users/Administrator/work/v110/raw/c02.mp4", "ss": 0, "zoom": [1.0, 1.12], "dark": 0.2},
+ {"t": 8.0, "src": "C:/Users/Administrator/work/anim/g1_zaman/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 13.3, "src": "C:/Users/Administrator/work/anim/g2_dikilitas/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 17.8, "src": "C:/Users/Administrator/work/anim/g3_kabartma/out.mp4", "ss": 0, "zoom": [0.863, 0.885]},
+ {"t": 21.3, "src": "C:/Users/Administrator/work/v110/raw/c30.mp4", "ss": 0, "zoom": [1.12, 1.0]},
+ {"t": 25.3, "src": "C:/Users/Administrator/work/v110/raw/c03.mp4", "ss": 0, "zoom": [1.1, 1.0], "dark": 0.1},
+ {"t": 28.3, "src": "C:/Users/Administrator/work/v110/raw/c13.mp4", "ss": 0, "zoom": [1.0, 1.1], "dark": 0.2},
+ {"t": 32.5, "src": "C:/Users/Administrator/work/v110/raw/c29.mp4", "ss": 0, "zoom": [1.0, 1.08], "dark": 0.3}],
+"overlays": [
+ {"k": "hook", "lines": ["TARIMDAN ÖNCE", "BİR TAPINAK!"], "place": "Göbeklitepe, Şanlıurfa", "out": 3.75},
+ {"k": "counter", "t0": 6.2, "t1": 7.95, "val": 11600, "label": "YILLIK"},
+ {"k": "cta", "t0": 28.6, "t1": 32.5, "a": "TAPINAK", "b": "BULUŞMA"},
+ {"k": "next", "t0": 32.55, "title": "BÖLÜM 10", "sub": "12:30 · Kapısı olmayan 9.000 yıllık şehir"}],
+"afilter": "anoisesrc=c=brown:a=0.05:r=44100:d=36,lowpass=f=220,volume=0.6[n];[1:a]apad=pad_dur=3.2,loudnorm=I=-14:TP=-1.5,aresample=44100[v];[v][n]amix=inputs=2:duration=first:normalize=0[a]"}

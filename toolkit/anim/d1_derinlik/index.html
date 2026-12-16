@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+  :root { --bg: #0f1424; --or: #d58a4f; --cr: #f3ead8; --mu: #8b93a8; --bl: #4f7fc0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  #root { position: relative; width: 1080px; height: 1920px; font-family: "Bricolage", sans-serif; overflow: hidden; }
+  .t { position: absolute; left: 0; width: 1080px; text-align: center; }
+  #place { top: 300px; color: var(--or); font-size: 54px; letter-spacing: 2px; }
+  #felt { top: 380px; color: var(--cr); font-size: 50px; }
+  #svg { position: absolute; left: 0; top: 0; }
+  #depthlbl { position: absolute; left: 590px; top: 1090px; color: var(--cr); font-size: 92px; }
+  #depthsub { position: absolute; left: 596px; top: 1200px; color: var(--mu); font-size: 40px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <div id="scene" class="clip" data-start="0" data-duration="6" data-track-index="0">
+    <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <clipPath id="under"><rect x="0" y="560" width="1080" height="760" /></clipPath>
+        <clipPath id="frame"><rect x="0" y="230" width="1080" height="1090" /></clipPath>
+      </defs>
+      <g id="layers">
+        <rect x="0" y="560" width="1080" height="200" fill="#2b2f45" />
+        <rect x="0" y="760" width="1080" height="230" fill="#232740" />
+        <rect x="0" y="990" width="1080" height="330" fill="#1b1f35" />
+      </g>
+      <g clip-path="url(#frame)">
+        <circle id="r1" cx="540" cy="1150" r="10" fill="none" stroke="#d58a4f" stroke-width="6" opacity="0" />
+        <circle id="r2" cx="540" cy="1150" r="10" fill="none" stroke="#d58a4f" stroke-width="5" opacity="0" />
+        <circle id="r3" cx="540" cy="1150" r="10" fill="none" stroke="#d58a4f" stroke-width="4" opacity="0" />
+      </g>
+      <line id="surface" x1="90" y1="560" x2="990" y2="560" stroke="#f3ead8" stroke-width="6" stroke-linecap="round" />
+      <g id="houses" fill="#f3ead8">
+        <path d="M300 560 v-46 h56 v46 z M296 514 l32 -28 l32 28 z" />
+        <path d="M380 560 v-70 h44 v70 z M376 490 l26 -24 l26 24 z" />
+        <path d="M640 560 v-52 h60 v52 z M636 508 l34 -30 l34 30 z" />
+        <path d="M724 560 v-38 h48 v38 z M720 522 l28 -24 l28 24 z" />
+      </g>
+      <g id="pin">
+        <path d="M540 560 c-26 -40 -38 -58 -38 -78 a38 38 0 0 1 76 0 c0 20 -12 38 -38 78 z" fill="#d58a4f" />
+        <circle cx="540" cy="482" r="14" fill="#0f1424" />
+      </g>
+      <line id="drop" x1="540" y1="566" x2="540" y2="1150" stroke="#f3ead8" stroke-width="5" stroke-dasharray="14 12" />
+      <g id="ticks" fill="#8b93a8" font-family="Bricolage" font-size="34">
+        <line x1="150" y1="560" x2="190" y2="560" stroke="#8b93a8" stroke-width="4" />
+        <text x="200" y="612">0 km</text>
+        <line x1="150" y1="1150" x2="190" y2="1150" stroke="#8b93a8" stroke-width="4" />
+        <line x1="170" y1="560" x2="170" y2="1150" stroke="#8b93a8" stroke-width="3" stroke-dasharray="4 10" />
+      </g>
+      <g id="hypo">
+        <circle cx="540" cy="1150" r="30" fill="#d58a4f" />
+        <circle cx="540" cy="1150" r="12" fill="#f3ead8" />
+      </g>
+    </svg>
+    <div id="depthlbl"><span id="depthnum">0,0</span> km</div>
+    <div id="depthsub">derinlikte</div>
+    <div id="place" class="t">PÜTÜRGE · MALATYA</div>
+    <div id="felt" class="t">Çevre illerde de hissedildi</div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const d = document.getElementById("drop"); const L = 584;
+  gsap.set(d, { strokeDashoffset: 0, attr: { y2: 566 } });
+  gsap.set(["#layers", "#surface", "#houses"], { opacity: 0 });
+  gsap.set("#pin", { y: -60, opacity: 0 });
+  gsap.set("#hypo", { scale: 0, transformOrigin: "540px 1150px" });
+  gsap.set(["#depthlbl", "#depthsub", "#ticks"], { opacity: 0 });
+  gsap.set("#place", { opacity: 0, y: 30 });
+  gsap.set("#felt", { opacity: 0, y: 30 });
+  tl.to(["#layers", "#surface", "#houses"], { opacity: 1, duration: 0.35, ease: "power2.out" }, 0)
+    .to("#place", { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1)
+    .to("#pin", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, 0.15)
+    .to(d, { attr: { y2: 1150 }, duration: 0.9, ease: "power2.inOut" }, 0.55)
+    .to("#ticks", { opacity: 1, duration: 0.3 }, 0.6)
+    .to("#hypo", { scale: 1, duration: 0.4, ease: "back.out(3)" }, 1.4)
+    .to(["#depthlbl", "#depthsub"], { opacity: 1, duration: 0.3 }, 1.45);
+  const cnt = { v: 0 };
+  tl.to(cnt, { v: 9.7, duration: 0.9, ease: "power2.out", onUpdate: () => {
+      document.getElementById("depthnum").textContent = cnt.v.toFixed(1).replace(".", ",");
+    } }, 1.45);
+  ["#r1", "#r2", "#r3"].forEach((r, i) => {
+    tl.fromTo(r, { attr: { r: 20 }, opacity: 0.95 }, { attr: { r: 820 }, opacity: 0, duration: 2.2, ease: "power1.out" }, 1.9 + i * 0.55);
+  });
+  tl.to("#houses", { x: 7, duration: 0.06, ease: "none", yoyo: true, repeat: 13 }, 2.4);
+  tl.to("#place", { opacity: 0, y: -20, duration: 0.3 }, 3.75)
+    .to("#felt", { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.85)
+    .to("#felt", { color: "#d58a4f", duration: 0.3 }, 4.3);
+  tl.to({}, { duration: 0.01 }, 5.95);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
