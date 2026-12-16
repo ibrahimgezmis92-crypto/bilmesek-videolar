@@ -73,6 +73,11 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - sira.py spec'inde animasyon klibini `zoom: [0.863, 0.885]` ile koy (Clip 1.16 kaplama yapar; 0.863 = tam kare,
   0.862 altı "box offset can't be negative" hatası verir). Stok/Commons sahneleriyle dönüşümlü kullan.
 
+## Video kalitesi (16 Ara, kullanıcı şikâyeti)
+- 110/111'de platforma yüklenen dosya, ana çıktının (~3 Mbps) ~0,8 Mbps'e İKİNCİ KEZ sıkıştırılmış kopyasıydı →
+  stok sahneler bulanık/bloklu (SSIM 0,92). Kural: platforma DAİMA ana render'ı yükle, asla yeniden sıkıştırma.
+  sira.py artık crf 17 / preset medium / ses 192k. Önizleme için küçük kopya gerekirse ayrı adla yap, yüklemede kullanma.
+
 ## Yayınlama (16 Ara, kullanıcı kararı)
 - Buffer KULLANILMAZ (yükleme sorunlu, kapak eklenemiyor). YouTube Studio + Meta Business Suite, yerleşik tarayıcıdan.
 - YouTube Studio: dosya `find type="file"` ile yüklenir; saat listesinden seçilir (yazmak çalışmaz); kapak = 1.6 sn karesi.
