@@ -57,7 +57,13 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - Bölüm 8 Ani (109, 16 Ara 12:30, YT dd5j1GjKkKY; Commons fotoğrafları ffmpeg ile kayan klibe çevrildi: scale=-2:2100,crop=1080:1920 pan).
 - Bölüm 9 Göbeklitepe (110, 17 Ara 12:30, YT + IG planlı). İlk "animasyon + stok" karışık bölüm (aşağıya bak).
 - 111: Malatya Pütürge 4,7 depremi (gündem, 16 Ara 21:30, YT + IG planlı; AFAD 13:45, derinlik 9,7 km).
-- **Bölüm 10 sözü verildi: "Kapısı olmayan 9.000 yıllık şehir"** (Çatalhöyük olarak düşünüldü, kullanıcı onayı bekleniyor).
+- **Bölüm 10 sözü verildi: Çatalhöyük — "Kapısı olmayan 9.000 yıllık şehir"** (Konya; kullanıcı onayladı, 16 Ara).
+
+## Kapaklar (16 Ara, kullanıcı isteği): her videoya ÖZEL kapak
+- Kare yakalama değil; eski marka kartı: `python toolkit/biliyor/story/story.py --kapak OUT.jpg "Soru?" "emoji" --etiket "ÜST ETİKET"`
+  (navy çizgili zemin, logo, sarı etiket, emoji, soru, "Cevabı videoda 👀" hapı). Etiket: seri için "SIRA DIŞI YERLER #N",
+  gündem için kısa olay ("MALATYA 4,7 İLE SALLANDI"). Fontta "·" yok, kullanma.
+- Instagram'da planlı Reel'in kapağı sonradan değiştirilemiyor: kapağı planlarken yükle (gerekirse yeniden planla, eskisini sil).
 
 ## Animasyon + stok karışık kurgu (16 Ara, kullanıcı isteği)
 - Kullanıcı referansı: düz vektör, koyu lacivert zemin. Palet: zemin #0f1424, turuncu #d58a4f, krem #f3ead8, gri #8b93a8.

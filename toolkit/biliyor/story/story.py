@@ -3,14 +3,20 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
 W, H = 1080, 1920
-FT = "/usr/share/fonts/truetype/"
-ARC = FT + "google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf"
-SANS = FT + "liberation/LiberationSans-Bold.ttf"
-SERIF = FT + "liberation/LiberationSerif-Bold.ttf"
-EMO = FT + "noto/NotoColorEmoji.ttf"
-A = "/home/claude/biliyor/bdo/assets/"
-OUT = "/home/claude/biliyor/story/out"
-os.makedirs(OUT, exist_ok=True)
+if os.name == "nt":  # Windows sunucu: fontlar %USERPROFILE%\tools\fonts, assets depoda
+    _F = os.path.expandvars(r"%USERPROFILE%\tools\fonts\\")
+    _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    A = os.path.join(_R, "bdo", "assets") + os.sep
+    ARC, SANS, SERIF, EMO = A + "arc.ttf", _F + "LiberationSans-Bold.ttf", _F + "LiberationSerif-Bold.ttf", _F + "NotoColorEmoji.ttf"
+    OUT = os.path.join(_R, "story", "out")
+else:
+    FT = "/usr/share/fonts/truetype/"
+    ARC = FT + "google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf"
+    SANS = FT + "liberation/LiberationSans-Bold.ttf"
+    SERIF = FT + "liberation/LiberationSerif-Bold.ttf"
+    EMO = FT + "noto/NotoColorEmoji.ttf"
+    A = "/home/claude/biliyor/bdo/assets/"
+    OUT = "/home/claude/biliyor/story/out"
 
 LIME, PINK, NAVY, NAVY2, YEL = (205, 255, 64), (255, 77, 141), (12, 20, 36), (22, 34, 58), (255, 201, 51)
 PAPER, INK = (234, 218, 184), (40, 30, 20)
@@ -46,8 +52,8 @@ POSTS = [
 
 def emoji(ch, size):
     f = ImageFont.truetype(EMO, 109)
-    im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((80, 80), ch, font=f, embedded_color=True, anchor="mm")
+    im = Image.new("RGBA", (320, 320), (0, 0, 0, 0))  # geniş tuval: FE0F'li emojiler kırpılmasın
+    ImageDraw.Draw(im).text((160, 160), ch.replace("️", ""), font=f, embedded_color=True, anchor="mm")
     im = im.crop(im.getbbox())
     s = size / max(im.size)
     return im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
@@ -97,7 +103,7 @@ def background(tpl):
     return bg, (255, 255, 255), LIME, ARC
 
 
-def card(order, pid, tpl, hook, emo):
+def card(order, pid, tpl, hook, emo, lab="BİLMESEK DE OLUR AMA…", txt="Cevabı yeni Reels'te", fn=None):
     bg, fg, acc, font = background(tpl)
     d = ImageDraw.Draw(bg)
     logo = Image.open(A + f"logo-{'genz' if tpl == 'kinetic' else tpl}.png").convert("RGBA")
@@ -105,7 +111,6 @@ def card(order, pid, tpl, hook, emo):
     bg.paste(logo, ((W - logo.width) // 2, 230), logo)
     y0 = 230 + logo.height + 70
     # small label
-    lab = "BİLMESEK DE OLUR AMA…"
     lf = ImageFont.truetype(font if tpl != "vintage" else SERIF, 46)
     d.text((W / 2, y0), lab, font=lf, fill=acc, anchor="mm")
     # emoji
@@ -119,9 +124,7 @@ def card(order, pid, tpl, hook, emo):
     for i, l in enumerate(lines):
         d.text((W / 2, ty + i * lh + lh / 2), l, font=f, fill=fg, anchor="mm")
     # CTA pill (keep above bottom safe zone ~ H-340)
-    cta = "Cevabı yeni Reels'te 👀"
     cf = ImageFont.truetype(SANS, 54)
-    txt = "Cevabı yeni Reels'te"
     tw = d.textlength(txt, font=cf); ew = 64
     pw, ph = tw + ew + 110, 120
     px, py = (W - pw) / 2, H - 340 - ph - 40
@@ -133,13 +136,22 @@ def card(order, pid, tpl, hook, emo):
     bg.paste(ee, (int(px + 55 + tw + 18), int(py + (ph - ee.height) / 2)), ee)
     # arrow hint
     d.text((W / 2, py + ph + 60), "@bilmesekdeolur", font=ImageFont.truetype(SANS, 44), fill=fg, anchor="mm")
-    fn = f"{OUT}/hikaye-{order:02d}_{pid}.png"
-    bg.save(fn)
+    if fn is None:
+        os.makedirs(OUT, exist_ok=True)
+        fn = f"{OUT}/hikaye-{order:02d}_{pid}.png"
+    bg.save(fn, quality=92) if fn.lower().endswith(".jpg") else bg.save(fn)
     return fn
 
 
 if __name__ == "__main__":
     import sys
+    # Tek kapak: python story.py --kapak OUT.jpg "Soru?" "🏛️" [--tpl navy] [--etiket "..."] [--cta "..."]
+    if sys.argv[1:2] == ["--kapak"]:
+        a = sys.argv[2:]; out, hook, emo = a[0], a[1], a[2]
+        opt = dict(zip(a[3::2], a[4::2]))
+        print(card(0, "kapak", opt.get("--tpl", "navy"), hook, emo,
+                   opt.get("--etiket", "BİLMESEK DE OLUR AMA…"), opt.get("--cta", "Cevabı videoda"), out))
+        sys.exit()
     only = sys.argv[1:] and set(sys.argv[1:])
     for p in POSTS:
         if only and p[1] not in only: continue
