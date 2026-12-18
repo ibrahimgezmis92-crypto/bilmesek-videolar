@@ -58,7 +58,13 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
 - Bölüm 9 Göbeklitepe (110, 16 Ara 22:00, YT TW53tE7C-34 + IG). İlk "animasyon + stok" karışık bölüm (aşağıya bak).
 - 111: Malatya Pütürge 4,7 depremi (gündem, 16 Ara 19:45, YT nmedz4m_HNw + IG; AFAD 13:45, derinlik 9,7 km).
 - Bölüm 10 Çatalhöyük (113, 17 Ara 13:00 için hazırlandı; onay bekliyor). Son kartta Bölüm 11 = Hattuşa Yerkapı tüneli.
-- 17 Ara diğerleri (onay bekliyor): 112 Yerli Malı Haftası 10:00, 114 Tuzlu Kahve Gökhan/Serkan Keskin kulisi 19:00, 115 Kestane 400 TL 23:00.
+- 17 Ara (onay geç geldi, saatler kaydırıldı; YT+IG planlı, sabit yorum görevleri kurulu): 112 Yerli Malı 16:00 (YT 1byWzqy-b3s,
+  son kart "BU AKŞAM 21:00"), 114 Tuzlu Kahve 19:00 (fm_gnO3g4ds), 113 Çatalhöyük B10 21:00 (KyNraZEA99s), 115 Kestane 23:00 (Rzfq5ngivP0).
+  Yarın 13:00 için Bölüm 11 Hattuşa (Yerkapı tüneli) sözü verildi.
+- 18 Ara (YT+IG planlı, sabit yorum görevleri kurulu). IG: 116 Kış 12:30, 117 Hattuşa B11 13:00, 118 Ofsayt 19:00,
+  119 Soğuk Ay 23:00. YT Google girişi geç geldiği için 116/117 kaydı: 116 Kış 15:30 (77dFMQuxxaU),
+  117 Hattuşa B11 16:30 (zRAUkVSyZx4), 118 Ofsayt 19:00 (8ls2WF9bycM), 119 Soğuk Ay 23:00 (0TSh1Bx0vR4).
+  117 son kartında söz: 19 Ara 13:00 Bölüm 12 Zeugma ("Sular altında kalan şehir").
 
 ## Kapaklar (16 Ara, kullanıcı isteği): her videoya ÖZEL kapak
 - Kare yakalama değil; eski marka kartı: `python toolkit/biliyor/story/story.py --kapak OUT.jpg "Soru?" "emoji" --etiket "ÜST ETİKET"`
@@ -85,7 +91,13 @@ Depoyla birlikte gelir; Claude Code bu klasörde açılınca otomatik yüklenir.
   sira.py artık crf 17 / preset medium / ses 192k. Önizleme için küçük kopya gerekirse ayrı adla yap, yüklemede kullanma.
 
 ## Yayınlama (16 Ara, kullanıcı kararı)
-- Buffer KULLANILMAZ (yükleme sorunlu, kapak eklenemiyor). YouTube Studio + Meta Business Suite, yerleşik tarayıcıdan.
+- Buffer KULLANILMAZ (yükleme sorunlu, kapak eklenemiyor). YouTube Studio + Meta Business Suite.
+- **YouTube = kullanıcının Chrome'u (Claude in Chrome, mcp__claude-in-chrome__*), 18 Ara kararı.** Yerleşik tarayıcıda
+  Google oturumu sürekli düşüyor; Chrome'da kanal hesabı kalıcı açık. Kendi sekmeni aç, işin bitince kapat.
+  Chrome da UTC: saat alanına UTC yaz (saat dilimi menüsünde İstanbul yok). Chrome çerçevesi 1536x674:
+  takvimde 18 = (527,385), saat alanı (597,555) tıkla → ctrl+a → yaz → Enter, Planla (1188,590),
+  "Anladım" (925,460). Sabit yorum görevleri de Chrome araçlarıyla yazıldı.
+  Meta Business Suite yerleşik tarayıcıda çalışıyor (saat/dakika için key action, type değil).
 - YouTube Studio: dosya `find type="file"` ile yüklenir; saat listesinden seçilir (yazmak çalışmaz); kapak = 1.6 sn karesi.
 - Meta Business Suite: `business.facebook.com/latest/reels_composer?business_id=1195548356471176&asset_id=1386731214534780`.
   Dosya girdisi gizli: önce JS ile `HTMLInputElement.prototype.click`'i yakalayıp input'u DOM'a ekle, sonra file_upload.
